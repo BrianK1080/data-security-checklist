@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Data Security Checklist (Australia)</title>
+<meta name="description" content="A practical checklist for Australians to limit the damage from data breaches, scams and identity theft. Choose your own plan, tick items off, and download a fillable PDF.">
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d2329; --muted:#5b6670; --line:#e2e0da;
+  --accent:#1f5f8b; --accent-soft:#e7f1fb; --good:#2e7d4f; --good-soft:#e5f4e4;
+  --warn:#9a6a00; --warn-soft:#f9eeda; --hard:#a33a3a; --hard-soft:#fbebeb;
+  --radius:12px; --maxw:900px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15191d; --card:#1e2429; --ink:#e7ebee; --muted:#9aa6b0; --line:#2f373e;
+    --accent:#7db7e3; --accent-soft:#1f3242; --good:#7fd19b; --good-soft:#1d3326;
+    --warn:#f0c46a; --warn-soft:#3a3020; --hard:#f08f8f; --hard-soft:#3d2424;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px 16px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.3rem;margin:0}
+h3{font-size:1.05rem;margin:20px 0 8px}
+.lede{font-size:1.1rem;color:var(--muted);margin:0 0 16px}
+.note{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:12px 16px;margin:12px 0;font-size:.95rem}
+.note.disclaimer{border-left:4px solid var(--warn)}
+.note.info{border-left:4px solid var(--accent)}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin:16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.planpick{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600}
+.planpick select{font-weight:600;border-color:var(--accent)}
+.planhint{margin:0 16px 10px;color:var(--muted);font-size:.9rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;border-radius:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.progress{flex:1 1 200px;display:flex;align-items:center;gap:10px;min-width:180px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.progress small{color:var(--muted);white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:12px 0}
+.panel[hidden]{display:none}
+.panel label{display:block;margin:4px 0}
+details.section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;overflow:hidden}
+details.section>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:12px}
+details.section>summary::-webkit-details-marker{display:none}
+details.section>summary::before{content:"\25B8";color:var(--muted);transition:transform .2s}
+details.section[open]>summary::before{transform:rotate(90deg)}
+details.section>summary .count{margin-left:auto;font-size:.85rem;color:var(--muted);white-space:nowrap}
+details.section>summary .count.complete{color:var(--good);font-weight:600}
+.body{padding:0 18px 18px}
+.body>p:first-child{margin-top:0}
+details.grp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;overflow:hidden}
+details.grp>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"\25B8";color:var(--muted);transition:transform .2s}
+details.grp[open]>summary::before{transform:rotate(90deg)}
+details.grp>summary .count{margin-left:auto;font-size:.85rem;color:var(--muted);white-space:nowrap}
+details.grp>summary .count.complete{color:var(--good);font-weight:600}
+details.lvl>summary h2{font-size:1.2rem}
+details.sec{margin:0 12px 12px;border-radius:10px;background:var(--bg)}
+details.sec>summary{padding:10px 14px}
+details.sec>summary h3{margin:0;font-size:1rem}
+details.sec ul.items{border:none;border-top:1px solid var(--line);border-radius:0;margin:0}
+.warnbox{border-left:4px solid var(--hard);background:var(--hard-soft);padding:8px 12px;border-radius:6px;margin:8px 0}
+.limitbox{border-left:4px solid var(--warn);background:var(--warn-soft);padding:8px 12px;border-radius:6px;margin:8px 0}
+.tag.warn{background:var(--hard-soft);color:var(--hard)}
+.quickstate{font-size:.9rem;color:var(--muted);align-self:center}
+ul.items{list-style:none;padding:0;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.section ul.items{border:none;background:none;margin:4px 0 0}
+li.item{border-top:1px solid var(--line);padding:10px 14px}
+li.item:first-child{border-top:none}
+.section li.item{padding:10px 0}
+li.item .row{display:flex;gap:12px;align-items:flex-start}
+li.item input.done{margin-top:5px;width:20px;height:20px;flex:none;accent-color:var(--good);cursor:pointer}
+li.item .main{flex:1;min-width:0}
+li.item .txt{font-weight:500}
+li.item.isdone .txt{color:var(--muted);text-decoration:line-through}
+li.item.notinplan{opacity:.6}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.85rem;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.tag.easy{background:var(--good-soft);color:var(--good)}
+.tag.medium{background:var(--warn-soft);color:var(--warn)}
+.tag.hard{background:var(--hard-soft);color:var(--hard)}
+.tag.lvl{background:var(--accent-soft);color:var(--accent)}
+.planbtn{font-size:.8rem;padding:2px 8px;margin-left:auto}
+button.moretog{border:none;background:none;color:var(--accent);padding:0 2px;font-size:.85rem;border-radius:4px}
+button.moretog::before{content:"\25B8\00a0"}
+button.moretog[aria-expanded="true"]::before{content:"\25BE\00a0"}
+button.moretog:hover{text-decoration:underline}
+.morebody{margin-top:6px;padding:10px 14px;background:var(--bg);border-radius:8px;font-size:.95rem}
+.morebody[hidden]{display:none}
+.morebody>*:first-child{margin-top:0}
+.morebody>*:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.tablewrap{overflow-x:auto}
+ol,ul{padding-left:22px}
+.planner td.inc{width:44px;text-align:center}
+.planner tr.sechead td{background:var(--bg);font-weight:600}
+.planner input{width:18px;height:18px;accent-color:var(--accent)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+pre.letter{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font:15px/1.55 Georgia,"Times New Roman",serif}
+.dated{display:inline-block;font-size:.75rem;font-weight:600;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:1px 8px}
+.empty{padding:16px;color:var(--muted)}
+.inline-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#sources h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:16px 0 4px}
+#sources h3:first-of-type{margin-top:4px}
+#sources ul{margin:0 0 8px;font-size:.92rem}
+footer{margin-top:32px;color:var(--muted);font-size:.9rem}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:10}
+.status{font-size:.9rem;color:var(--muted)}
+@media (max-width:480px){
+  .wrap{padding-left:10px;padding-right:10px}
+  details.sec{margin:0 6px 10px}
+  li.item{padding:10px 8px}
+  li.item .row{gap:8px}
+  .meta{gap:4px 6px}
+  .tag{padding:1px 6px}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .toolbar,.noprint,button,select,.panel,#plannerSec{display:none!important}
+  details.section,details.grp,ul.items{border:none}
+  details.grp>summary::before{content:""}
+  details.section>summary::before{content:""}
+  .morebody,.morebody[hidden]{display:block!important;background:none;padding:0 0 0 4px}
+  li.item{break-inside:avoid}
+  a{color:#000}
+  .wrap{max-width:none;padding:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#views">Skip to the checklist</a>
+<div class="wrap">
+
+<header>
+  <h1>Personal Data Security Checklist</h1>
+  <p class="lede">Practical steps for people in Australia to limit the damage from data breaches, scams and identity theft. Choose the steps that suit you, tick them off as you go, and print or download a fillable PDF.</p>
+  <div class="note disclaimer"><strong>Disclaimer:</strong> General information for people in Australia. It is not financial, legal or professional advice. Check the official websites listed here before acting.</div>
+  <div class="note info"><strong>Version <span class="ver"></span> · Information current as of December 2026.</strong> Reviewed once a year. Details that change quickly (bank features, prices, recent breaches, law changes) are in <a href="#latest">Latest (December 2026)</a> or marked <span class="dated">Dated</span>. Your plan and ticks are saved only in this browser on this device; nothing is sent anywhere.</div>
+</header>
+
+<div class="toolbar noprint" role="region" aria-label="Page controls">
+  <div class="progress" aria-live="polite"><div class="bar"><span id="bar"></span></div><small id="progressText"></small></div>
+  <label class="planpick">Plan:
+    <select id="planSel" aria-label="Plan">
+      <option value="1">Level 1</option>
+      <option value="2">Levels 1 and 2</option>
+      <option value="3">All levels</option>
+      <option value="custom" disabled>Custom</option>
+      <option value="edit">Customise items…</option>
+    </select>
+  </label>
+  <div class="seg" role="group" aria-label="View">
+    <button type="button" id="viewPlan" aria-pressed="true">My plan</button>
+    <button type="button" id="viewTopics" aria-pressed="false">All topics</button>
+  </div>
+  <select id="order" aria-label="Order of items">
+    <option value="rec">Recommended order</option>
+    <option value="easy">Easiest first</option>
+  </select>
+  <button type="button" id="expandAll" title="Open every topic folder">Expand all</button>
+  <button type="button" id="collapseAll" title="Close every topic folder">Collapse all</button>
+  <button type="button" id="detailsAll" aria-pressed="false" title="Open the Why, How, Warning and Limits of every item so you can read straight down the list">Show all details</button>
+  <button type="button" id="openPdf">Fillable PDF</button>
+  <button type="button" id="printBtn">Print</button>
+  <button type="button" id="resetBtn">Reset</button>
+</div>
+
+<div class="panel noprint" id="pdfPanel" hidden>
+  <strong>Create a fillable PDF</strong> <span class="status">(the checkboxes can be ticked in Adobe Reader, Edge, Chrome or Preview)</span>
+  <label><input type="radio" name="pdfScope" value="plan" checked> My plan only</label>
+  <label><input type="radio" name="pdfScope" value="all"> Every item</label>
+  <label><input type="checkbox" id="pdfWhy" checked> Include details (why, how, warnings and limits)</label>
+  <label><input type="checkbox" id="pdfSites" checked> Include official websites and phone numbers</label>
+  <label><input type="checkbox" id="pdfLetter"> Include the access and deletion letter</label>
+  <div class="inline-tools"><button type="button" class="primary" id="makePdf">Create PDF</button> <button type="button" id="closePdf">Cancel</button> <span class="status" id="pdfStatus" aria-live="polite"></span></div>
+</div>
+
+<!-- ============ PLANNER (Customise items) ============ -->
+<details class="section" id="plannerSec">
+<summary><h2>Customise your plan</h2><span class="count" id="planCount"></span></summary>
+<div class="body">
+<p>Tick or untick items to build your own plan. To start again from a level, use <strong>Plan</strong> in the toolbar. Level 1 covers the biggest risks in about an hour and barely changes everyday life; Levels 2 and 3 add protection for more setup and some convenience.</p>
+<div class="quick">
+  <button type="button" id="clearPlan">Untick all</button>
+  <span class="quickstate" id="quickState" aria-live="polite"></span>
+  <button type="button" class="primary" id="donePlannerTop" style="margin-left:auto">Show my plan</button>
+</div>
+<div class="tablewrap"><table class="planner" id="plannerTable"></table></div>
+<p><button type="button" class="primary" id="donePlanner">Show my plan</button></p>
+</div>
+</details>
+
+<div id="views">
+  <div id="planView"></div>
+  <div id="topicsView" hidden></div>
+</div>
+
+<h2 style="margin-top:32px">Reference</h2>
+
+<!-- ============ BREACH ============ -->
+<details class="section" id="breach">
+<summary><h2>When a breach notice arrives</h2></summary>
+<div class="body">
+<ol>
+<li>Ban your credit report (or extend an existing ban).</li>
+<li>Change the password for that site and anywhere you reused it.</li>
+<li>Replace any exposed card, licence or passport number.</li>
+<li>Watch for scam calls and texts that quote the leaked details. Don't click links in breach emails; go to the company's site yourself.</li>
+<li>Call IDCARE on 1800 595 160 for a free response plan.</li>
+</ol>
+<p>All contacts are in <a href="#sites">Official websites</a>.</p>
+</div>
+</details>
+
+<!-- ============ LETTER ============ -->
+<details class="section" id="letter">
+<summary><h2>Letter: access and deletion request</h2></summary>
+<div class="body">
+<p>Send this to the company's privacy officer (the email is usually in its privacy policy). Fill in the square brackets. Banks, insurers and telcos must keep some records for set periods by law, so expect them to delete only what they no longer need.</p>
+<p class="noprint"><button type="button" id="copyLetter">Copy letter</button> <span id="copyMsg" class="status" aria-live="polite"></span></p>
+<pre class="letter" id="letterText">Subject: Privacy request – access to and destruction of my personal information
+
+To the Privacy Officer, [Company name]
+
+I am a [current / former] customer. My details for identification: [full name], [date of birth], [customer or account number if known], [email or phone on file].
+
+Under Australian Privacy Principle 12, please tell me:
+1. what personal information you hold about me, including identity documents and card or bank details;
+2. where you obtained it; and
+3. which third parties you have disclosed it to.
+
+Under Australian Privacy Principle 11.2, please destroy or de-identify all personal information about me that you no longer need for any purpose permitted by the Privacy Act. Where a law requires you to keep some information, please name that law, tell me the date the retention period ends, and confirm the information is restricted until then.
+
+Please also stop using my information for direct marketing (Australian Privacy Principle 7) and remove me from any marketing lists.
+
+Please confirm in writing, within 30 days, what you hold, what you have destroyed, and what you are keeping and why.
+
+Regards,
+[Name]
+[Date]</pre>
+<h3>Tracker</h3>
+<div class="tablewrap"><table>
+<tr><th>Company</th><th>Date sent</th><th>Reply due (30 days)</th><th>Outcome</th></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+</table></div>
+<p>If a company doesn't reply within 30 days or refuses without a reason, lodge a complaint with the OAIC.</p>
+</div>
+</details>
+
+<!-- ============ LATEST (review yearly) ============ -->
+<details class="section" id="latest">
+<summary><h2>Latest (December 2026)</h2><span class="count"><span class="dated">Review yearly</span></span></summary>
+<div class="body">
+<p>Everything on this page that changes quickly is here or marked <span class="dated">Dated</span>. Check it against the providers' own sites before relying on it.</p>
+
+<h3 id="latest-cvc">Changing (dynamic) CVC: banks and card providers</h3>
+<div class="tablewrap"><table>
+<tr><th>Bank or provider</th><th>What it offers</th><th>Refresh</th></tr>
+<tr><td>Westpac, St.George, Bank of Melbourne, BankSA</td><td>Dynamic CVC on the digital card in the app</td><td>Every 24 hours</td></tr>
+<tr><td>ANZ</td><td>Dynamic CVC on the digital card</td><td>Every 12 hours</td></tr>
+<tr><td>NAB</td><td>Dynamic CVC on the digital card</td><td>Check app</td></tr>
+<tr><td>ING</td><td>Dynamic CVC on the digital card</td><td>Every 6 hours</td></tr>
+<tr><td>CommBank</td><td>Not confirmed; the digital card shows a CVC not stated to change</td><td>Check app</td></tr>
+<tr><td>ubank</td><td>Not confirmed by the bank</td><td>Check app</td></tr>
+<tr><td>Other banks and credit unions (for example Macquarie, Bendigo, Up, Suncorp)</td><td>Not confirmed</td><td>Check app</td></tr>
+<tr><td>Revolut</td><td>No changing code on its standard cards; offers disposable virtual cards instead (new number after every payment), which protect even more</td><td>Every payment</td></tr>
+<tr><td>Wise</td><td>No changing code confirmed; offers extra virtual cards you can freeze or delete</td><td>Not applicable</td></tr>
+</table></div>
+<p>To test your own bank: note the CVC shown in the app today and check again tomorrow.</p>
+
+<h3 id="latest-virtual">Single-use virtual card providers</h3>
+<div class="tablewrap"><table>
+<tr><th>Provider</th><th>What it offers</th></tr>
+<tr><td>Revolut</td><td>Disposable virtual card; details change after every payment</td></tr>
+<tr><td>Wise</td><td>Virtual cards you can use and delete</td></tr>
+<tr><td>Bankwest</td><td>Single-use card that expires after one purchase or 24 hours; multi-use cards with an end date</td></tr>
+</table></div>
+<p>Single-use numbers from CommBank and ANZ are for business and corporate accounts only.</p>
+
+<h3 id="latest-alias">Email alias services</h3>
+<div class="tablewrap"><table>
+<tr><th>Service</th><th>Cost</th><th>Free aliases</th><th>Best if</th></tr>
+<tr><td>iCloud Hide My Email</td><td>Needs an iCloud+ subscription</td><td>Included in iCloud+</td><td>You use an iPhone or Mac and pay for iCloud storage</td></tr>
+<tr><td>SimpleLogin (owned by Proton)</td><td>Free, or Premium about US$36/year</td><td>10 on the free plan</td><td>You want it on any device and browser</td></tr>
+<tr><td>Firefox Relay</td><td>Free, or Premium</td><td>A small number on the free plan</td><td>You use Firefox</td></tr>
+<tr><td>Gmail "+" trick</td><td>Free</td><td>Unlimited</td><td>You want something instant; weakest option</td></tr>
+</table></div>
+
+<h3 id="latest-breaches">Recent Australian breaches (November–December 2026)</h3>
+<div class="tablewrap"><table>
+<tr><th>Company</th><th>Data exposed</th><th>What to do if you're a customer</th></tr>
+<tr><td>Woolworths (Everyday Rewards)</td><td>About 14 million records: names, dates of birth, addresses, emails, phones, rewards numbers</td><td>Ban your credit report; expect scam messages quoting your details</td></tr>
+<tr><td>Australia Post</td><td>About 5 million customers: names, addresses, emails</td><td>Expect fake delivery texts and emails</td></tr>
+<tr><td>Flight Centre</td><td>Booking records, some passport, health and mobility details</td><td>Call IDCARE about your passport; ban your credit report</td></tr>
+<tr><td>Bell Financial</td><td>Names, trading account numbers, tax file numbers</td><td>Call IDCARE and the ATO; ban your credit report</td></tr>
+<tr><td>Monash IVF</td><td>Health records, Medicare numbers, possibly bank details</td><td>Follow the clinic's notice; call IDCARE</td></tr>
+<tr><td>Bunnings</td><td>About 70,000 records: names, emails, some phone numbers</td><td>Expect phishing emails</td></tr>
+<tr><td>Dan Murphy's (My Dan's)</td><td>Names, emails, phones, dates of birth</td><td>Ban your credit report; expect scam messages</td></tr>
+<tr><td>Crown Resorts</td><td>About 10,000 guests' details</td><td>Follow Crown's notice</td></tr>
+</table></div>
+<p>Companies normally email affected customers. Check your inbox and spam folder, and don't click links in those emails; go to the company's site yourself.</p>
+
+<h3 id="latest-law">Privacy law</h3>
+<ul>
+<li>A right to sue for serious invasions of privacy has applied since 10 June 2025.</li>
+<li>A second, larger set of Privacy Act reforms was released as a draft bill in August 2026. Proposals include a 72-hour deadline for companies to notify the regulator of a breach and a direct right for individuals to take companies to court. As of December 2026 it is not yet law.</li>
+</ul>
+
+<h3 id="latest-bureaus">Credit bureaus</h3>
+<p>The OAIC lists three consumer credit reporting bodies: Equifax, Experian and TaleFin, a smaller, newer body. illion's consumer credit data is now part of Experian's report. The OAIC recommends banning with all three; one body can pass your request to the other two. Equifax and Experian extend bans for up to 12 months at a time; TaleFin extends 21 days at a time.</p>
+
+<h3 id="latest-mygov">myGov sign-in</h3>
+<p>myGov accepts passkeys, Digital ID (myID), standard authenticator apps and SMS codes. The old myGov Code Generator app is no longer available to download and is due to be retired on 28 February 2027.</p>
+</div>
+</details>
+
+<!-- ============ SITES (rendered from data) ============ -->
+<details class="section" id="sites">
+<summary><h2>Official websites</h2></summary>
+<div class="body">
+<p>Use these links or bookmark them; don't reach these services through search results. Criminals buy search ads and register lookalike addresses (keeppaswrd.com, keegass.com) that lead to fake sites. Check the address bar before typing anything, and for your bank, use its app or the address on your card.</p>
+<div id="sitesBody"></div>
+</div>
+</details>
+
+<!-- ============ SOURCES (grouped by category) ============ -->
+<details class="section" id="sources">
+<summary><h2>Sources</h2></summary>
+<div class="body">
+<h3>Credit bans and credit reports</h3>
+<ul>
+<li><a href="https://www.oaic.gov.au/privacy/your-privacy-rights/credit-reporting/fraud-and-your-credit-report">OAIC: fraud and your credit report</a></li>
+<li><a href="https://australia.experian.com/place-a-ban">Experian: place a ban</a></li>
+<li><a href="https://www.equifax.com.au/ban">Equifax: place, extend or remove a ban</a></li>
+<li><a href="https://www.experian.com.au/consumer/order-credit-report">Experian: illion and Experian reports combined</a></li>
+<li><a href="https://www.talefin.com/legal/policies/credit-reporting">TaleFin: credit reporting policy (bans and extensions)</a></li>
+<li><a href="https://www.nerdwallet.com/au/personal-finance/what-is-a-credit-report-ban">NerdWallet: lifting a credit ban</a></li>
+</ul>
+<h3>Government sign-in, ID and telcos</h3>
+<ul>
+<li><a href="https://my.gov.au/en/about/help/mygov-website/sign-in-to-mygov/use-an-authenticator">myGov: use an authenticator</a></li>
+<li><a href="https://my.gov.au/en/about/help/mygov-website/sign-in-to-mygov/use-passkeys">myGov: use passkeys</a></li>
+<li><a href="https://www.myid.gov.au/help/managing-your-myid">myID: managing your myID</a></li>
+<li><a href="https://www.acma.gov.au/articles/2026-09/amaysim-and-ezee-mobile-breach-anti-fraud-rules">ACMA: mobile number transfer ID rules</a></li>
+</ul>
+<h3>Driver licence replacement</h3>
+<ul>
+<li><a href="https://www.nsw.gov.au/id-support-nsw/get-support/recover-your-id">ID Support NSW: recover your ID (licence replacement in every state)</a></li>
+<li><a href="https://www.service.nsw.gov.au/transaction/replace-drivers-licence">Service NSW: replace a driver licence</a></li>
+<li><a href="https://www.vicroads.vic.gov.au/licences/manage-your-licence/replace-licence">VicRoads: replace a licence</a></li>
+<li><a href="https://www.qld.gov.au/transport/licensing/driver-licensing/renew-replace/replace/person">Queensland: replacing your licence</a></li>
+<li><a href="https://www.sa.gov.au/topics/driving-and-transport/licences/licence-data-breach">SA: replace your licence after a data breach</a></li>
+</ul>
+<h3>Banks, cards and paying online</h3>
+<ul>
+<li><a href="https://www.westpac.com.au/faq/digital-card/">Westpac: digital card FAQ</a></li>
+<li><a href="https://helphub.ing.com.au/how-to/digital-card-details/">ING: digital card details</a></li>
+<li><a href="https://www.itnews.com.au/news/australias-major-banks-look-to-dynamic-cvv-to-combat-payment-fraud-582304">iTnews: banks and dynamic CVV</a></li>
+<li><a href="https://www.bankwest.com.au/virtual-cards">Bankwest: virtual cards</a></li>
+<li><a href="https://www.revolut.com/en-AU/cards/virtual-card/">Revolut: virtual cards</a></li>
+<li><a href="https://www.wmtips.com/technologies/payments/country/au/">wmtips: online payment services on Australian websites (estimate)</a></li>
+</ul>
+<h3>Passwords, email and aliases</h3>
+<ul>
+<li><a href="https://keepass.info/features.html">KeePass: features (free, open source, one encrypted database file)</a></li>
+<li><a href="https://keepassxc.org/">KeePassXC: free, open source, for Windows, macOS and Linux</a></li>
+<li><a href="https://bitwarden.com/help/export-your-data/">Bitwarden: export vault data</a></li>
+<li><a href="https://www.withsecure.com/en/resources-hub/w-labs/keepass-trojanised-in-advanced-malware-campaign/">WithSecure: trojanised KeePass campaign</a></li>
+<li><a href="https://simplelogin.io/pricing/">SimpleLogin: pricing</a></li>
+<li><a href="https://support.apple.com/en-au/102548">Apple: Hide My Email</a></li>
+</ul>
+<h3>Recent breaches</h3>
+<ul>
+<li><a href="https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/">SmartCompany: biggest Australian data breaches of 2026</a></li>
+<li><a href="https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109">The Nightly: Australian companies targeted by hacks</a></li>
+</ul>
+<p>Fillable PDFs are created in your browser with <a href="https://pdf-lib.js.org/">pdf-lib</a> (MIT licence).</p>
+</div>
+</details>
+
+<footer>
+<p>Version <span class="ver"></span> · Information current as of December 2026. General information only, not financial, legal or professional advice.</p>
+<p>Free to use, share and adapt: the text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>, so credit "Personal Data Security Checklist (Australia)" and link back to this page. The page's code is under the MIT licence.</p>
+</footer>
+</div>
+
+<script>
+/* Version shown on the page and in the PDF. Bump it with every published change
+   (3.1 -> 3.2 for small changes, 3.x -> 4.0 for big ones) and add a CHANGELOG entry. */
+var VERSION = "3.3";
+
+/* =====================================================================
+   CONTENT. Edit here. Each item appears exactly once.
+   id     : unique, never change once published (it stores ticks)
+   s      : section id (see SECTIONS)
+   lvl    : 1, 2 or 3
+   e      : effort: easy | medium | hard
+   h      : hassle once set up (short)
+   t      : the action
+   why    : why it matters (plain text or HTML)
+   how    : how to do it (optional, plain text or HTML)
+   warn   : optional warning (scams, traps), shown in a red box
+   limits : optional limits or constraints, shown in an amber box
+   tool   : optional extra tool (calendar buttons): "banIcs" | "reportIcs" | "reviewIcs" | "backupIcs"
+   ===================================================================== */
+var SECTIONS = [
+ {id:"cards", title:"Make stolen card and bank details useless",
+  intro:"<p>The aim is that any card number a shop holds is either useless to a thief or attached to very little money.</p>"},
+ {id:"pay", title:"How to pay online",
+  intro:"<p>Use the first option the checkout offers, working down this list:</p><ol><li><strong>Apple Pay, Google Pay or Click to Pay</strong>: the shop gets a token, not your card number.</li><li><strong>A single-use virtual card</strong> for unfamiliar shops or sites that only take typed card details.</li><li><strong>Your dynamic-CVC digital card</strong> or low-balance card for everything else.</li><li><strong>A separate multi-use virtual card for each subscription.</strong></li></ol><p>PayPal is an alternative when none of these appear: the shop never sees your card, but PayPal holds it.</p>"},
+ {id:"credit", title:"Stop criminals opening things in your name",
+  intro:"<p>A credit ban is the single most effective step after a breach. The privacy regulator (OAIC) lists three consumer credit reporting bodies: Equifax, Experian and TaleFin (illion is now part of Experian). One ban request can be passed on to the other two.</p>"},
+ {id:"accounts", title:"Lock down your accounts",
+  intro:"<p>Most account takeovers come from reused passwords and phishing. Unique passwords and app-based sign-in stop both.</p>"},
+ {id:"email", title:"Email setup",
+  intro:"<p>Use separate mailboxes, each with one job. The master-key address can reset everything else, so nobody but you ever sees it.</p><div class='tablewrap'><table><tr><th>Mailbox</th><th>Used for</th><th>Who knows it</th></tr><tr><td>Master key</td><td>Banks, myGov/ATO, telco, Apple/Google/Microsoft account, password manager</td><td>Nobody; never given to a shop</td></tr><tr><td>Bills</td><td>Utilities, insurance, rates, subscriptions</td><td>Bill providers only</td></tr><tr><td>Personal</td><td>Friends, family, personal admin</td><td>People you know</td></tr><tr><td>Shopping</td><td>Online orders, through one alias per shop</td><td>Shops, through aliases</td></tr><tr><td>Junk</td><td>Newsletters, one-off signups, Wi-Fi logins</td><td>Anyone</td></tr></table></div><p><strong>Recovery runs upwards only:</strong> junk, shopping, bills and personal may list the master key as their recovery email, never the other way round.</p>"},
+ {id:"aliases", title:"Email aliases",
+  intro:"<p>An alias is a made-up forwarding address. You give a shop the alias, mail sent to it lands in your shopping inbox, and the shop never learns your real address. If the alias gets spam or appears in a breach, you switch it off and nothing else is affected. Services and prices are in <a href='#latest-alias'>Latest</a>.</p>"},
+ {id:"companies", title:"Make companies hold less of your data",
+  intro:"<p>Under the Privacy Act you can ask what an organisation holds about you, and it must destroy or de-identify personal information it no longer needs, unless a law requires it to keep it (banks, for example, keep records for about 7 years).</p>"},
+ {id:"scams", title:"AI scams, devices and home",
+  intro:"<p>Breached details are mostly used to make scam calls and messages sound real.</p>"},
+ {id:"backups", title:"Backups and recovery kit",
+  intro:"<p>Some things can be backed up as a file; others can't, so the backup is a second way in plus a printed recovery kit. Losing your phone should be an inconvenience, not a lockout.</p>"},
+ {id:"phone", title:"If your phone is lost or stolen",
+  intro:"<p>Set these up before anything happens. If your phone does go missing, within the first hour: lock or erase it from another device with Find My or Find Hub; call your telco to suspend the SIM and block the handset; lock your cards; change your main email password and sign out other sessions; report it to police.</p>"},
+ {id:"legacy", title:"If something happens to you",
+  intro:"<p>This works alongside a will and powers of attorney: they cover legal authority, while these steps make sure someone you trust can actually reach and close your accounts.</p>"},
+ {id:"prepare", title:"Preparedness",
+  intro:"<p>Keep enough cash and a second way to pay to get through 1–2 weeks if cards, phones or a bank stop working. Network outages and bank lockdowns after cyberattacks have happened in Australia before.</p>"},
+ {id:"review", title:"Review schedule",
+  intro:"<div class='tablewrap'><table><tr><th>How often</th><th>Check</th></tr><tr><td>Every month</td><td>Scan statements for anything you don't recognise</td></tr><tr><td>Every 3 months</td><td>Credit reports (or every 6–12 months, your choice); haveibeenpwned.com; delete unused apps and accounts; refresh password database backups (or every 6–12 months)</td></tr><tr><td>Every year</td><td>Extend credit bans; update and test the recovery kit; review emergency access; re-read Latest on this page</td></tr></table></div>"}
+];
+
+var LICENCE_TABLE = "<p><span class='dated'>Dated December 2026</span> Fees change; check your state's site.</p><div class='tablewrap'><table>"+
+ "<tr><th>State</th><th>Replacement fee</th><th>How</th><th>Phone</th></tr>"+
+ "<tr><td>NSW</td><td>$33 (pension concession may be free)</td><td>Online with MyServiceNSW or at a Service NSW centre; choose \"stolen\" as the reason</td><td>13 77 88</td></tr>"+
+ "<tr><td>VIC</td><td>$26.40</td><td>Online with myVicRoads or by phone</td><td>13 11 71</td></tr>"+
+ "<tr><td>QLD</td><td>Free when details were exposed in a data breach (normally $35)</td><td>Online, customer service centre or QGAP office</td><td>13 74 68</td></tr>"+
+ "<tr><td>WA</td><td>$32.20 (concession may be reduced)</td><td>DoTDirect online or licensing centre; you can also block the licence</td><td>13 11 56</td></tr>"+
+ "<tr><td>SA</td><td>$22</td><td>Online with mySAGOV (in a browser, not the app) or Service SA centre</td><td>13 10 84</td></tr>"+
+ "<tr><td>TAS</td><td>$29.83 (concession may be reduced)</td><td>In person at Service Tasmania</td><td>1300 135 513</td></tr>"+
+ "<tr><td>ACT</td><td>$45.80</td><td>Usually online, or Access Canberra centre</td><td>13 22 81</td></tr>"+
+ "<tr><td>NT</td><td>$24 (concession may be free)</td><td>Usually online, or Motor Vehicle Registry office</td><td>1300 654 628</td></tr>"+
+ "</table></div>";
+
+var ITEMS = [
+ /* ---------- cards ---------- */
+ {id:"cards-alerts", s:"cards", lvl:1, e:"easy", h:"None",
+  t:"Turn on a push alert for every card transaction",
+  why:"You see fraud within seconds instead of at statement time. Thieves often test a stolen card with a tiny charge first; an alert lets you cancel the card before the big one.",
+  how:"In your banking app, open notifications or alerts and turn on alerts for all card transactions, with the threshold at $0 or $1."},
+ {id:"cards-lock", s:"cards", lvl:1, e:"easy", h:"None",
+  t:"Lock cards you rarely use",
+  why:"A locked card can't be charged even if its details leak. Unlocking takes seconds in the app when you need it."},
+ {id:"cards-save", s:"cards", lvl:1, e:"easy", h:"None",
+  t:"Untick \"save card for next time\" at checkout",
+  why:"A shop can't leak a card number it never stored."},
+ {id:"cards-payee", s:"cards", lvl:1, e:"easy", h:"None",
+  t:"Check payee-name warnings before any bank transfer",
+  why:"Banks now check whether the account name you enter matches the BSB and account number, and warn you when it doesn't.",
+  warn:"Fake-invoice scams send real-looking bills or \"our bank details have changed\" emails with the criminal's account. Treat a mismatch warning as a reason to stop and phone the business on a number you already have."},
+ {id:"cards-dcvc", s:"cards", lvl:1, e:"easy", h:"None",
+  t:"Shop online with your bank's digital card that has a changing (dynamic) CVC",
+  why:"Breached shop databases and card-skimming code capture the card number and CVC together. If the CVC changes every few hours, the stolen copy soon stops working. Keep the printed card's code off websites.",
+  how:"Open the card in your banking app and use the digital card details shown there. Which banks and providers offer it: <a href='#latest-cvc'>Latest</a>.",
+  limits:"Only some banks offer it, and you need to open the app to read the current code each time you shop."},
+ {id:"cards-block", s:"cards", lvl:2, e:"easy", h:"Low",
+  t:"Block overseas, online or gambling transactions you don't use, and set low daily limits",
+  why:"Most card fraud happens online or overseas. Blocking categories you never use closes those doors, and low limits cap the damage.",
+  how:"Banking app, card settings or card controls."},
+ {id:"cards-lowbal", s:"cards", lvl:2, e:"medium", h:"Topping it up",
+  t:"Use a separate low-balance account and card for online spending",
+  why:"If the card leaks, a thief can only take the small balance, not your savings or bill money. With debit card fraud it's your own money that's missing while the bank investigates.",
+  how:"Open a second transaction account, at another bank or a digital bank. Move money in only when you're about to buy something."},
+ {id:"cards-credit", s:"cards", lvl:2, e:"easy", h:"Low",
+  t:"Or: use a credit card paid off in full each month for online shopping",
+  why:"With fraud on a credit card, it's the bank's money that's missing while the dispute is investigated, not yours.",
+  how:"Set up automatic full-balance repayment so you never pay interest.",
+  limits:"Only worth it if you pay the full balance every month; otherwise interest outweighs the benefit."},
+ {id:"cards-replace", s:"cards", lvl:2, e:"easy", h:"Updating direct debits",
+  t:"Replace any card with a charge you don't recognise, and cards saved on many websites over the years",
+  why:"Replacing a card wipes out every old saved copy at once. Do it straight away for a card with any unrecognised charge, even a tiny one. Cards only ever tapped in shops or used through Apple Pay or Google Pay are low risk.",
+  how:"Replacement is free in your banking app. Then update direct debits and subscriptions with the new card.",
+  warn:"Scammers call claiming your card is compromised and ask you to read out card details or codes, or move money to a \"safe account\". Your bank will never ask; hang up and call the number on your card."},
+ {id:"cards-bills", s:"cards", lvl:3, e:"medium", h:"Low",
+  t:"Keep bills on a different card or account from shopping",
+  why:"If your shopping card leaks you can cancel it immediately without breaking direct debits for electricity, insurance or rates."},
+
+ /* ---------- pay ---------- */
+ {id:"pay-wallet", s:"pay", lvl:1, e:"easy", h:"None",
+  t:"Add your cards to Apple Pay or Google Pay and use them wherever the button appears",
+  why:"The shop receives a stand-in number (a token) tied to your phone, and each payment needs a one-time code only your unlocked phone can make. A breached shop leaks a token that's close to useless.",
+  limits:"<span class='dated'>Dated 2026</span> Many online shops don't offer it. One 2026 estimate found Apple Pay on about half of Australian websites that show a payment option, and Google Pay on fewer than one in ten. The Apple Pay button usually appears only in Safari or apps on Apple devices, and Google Pay mostly in Chrome or on Android. When there's no button, use the next option in How to pay online."},
+ {id:"pay-single", s:"pay", lvl:2, e:"medium", h:"A few extra taps",
+  t:"Use single-use virtual cards for unfamiliar shops",
+  why:"The number dies after one purchase, so a shady or breached shop has nothing it can reuse.",
+  how:"Providers are in <a href='#latest-virtual'>Latest</a>.",
+  limits:"Not suitable for subscriptions, or hotel and car-rental holds, and refunds can take extra steps. Some providers cap how many you can create each day."},
+ {id:"pay-subs", s:"pay", lvl:3, e:"medium", h:"Medium",
+  t:"Give each subscription its own multi-use virtual card",
+  why:"You can cancel or cap one subscription without touching your main card, and a leak at one service affects only its card."},
+
+ /* ---------- credit ---------- */
+ {id:"cr-ban", s:"credit", lvl:1, e:"easy", h:"Lift it before applying for credit",
+  t:"Ban your credit report (free)",
+  why:"Lenders check your credit report before approving a loan, credit card, buy-now-pay-later account or phone plan. A ban stops those checks, so a criminal holding your name, date of birth and address can't open credit in your name. It's free and doesn't affect your credit score.",
+  warn:"Bans are free. Ignore ads, calls or sites offering to \"freeze your credit\" for a fee, and use only the bureau links in <a href='#sites'>Official websites</a>.",
+  how:"Use the Equifax or Experian online form and ask it to pass the ban to the other two bodies, or apply to each yourself. You'll need ID such as your driver licence. Check you get a confirmation from each. The first ban lasts 21 days. Add the reminders below on the day you place the ban.",
+  tool:"banIcs"},
+ {id:"cr-extend", s:"credit", lvl:1, e:"easy", h:"Once a year",
+  t:"Extend the ban by day 15, then every 12 months so it stays on",
+  why:"The first ban ends after 21 days unless you ask for an extension before then. Each body must remind you at least 5 business days before it ends and confirm any extension's length in writing. Extensions are free and unlimited.",
+  how:"Lodge the extension around day 15 (Equifax suggests at least 5 days before expiry). Equifax and Experian extend for up to 12 months; TaleFin extends 21 days at a time. Set your next reminder from the end date in each confirmation. The calendar button adds a day-15 and a yearly reminder.",
+  tool:"banIcs"},
+ {id:"cr-lift", s:"credit", lvl:1, e:"easy", h:"Occasional",
+  t:"Lift the ban a few days before you apply for any credit yourself",
+  why:"A lender can't approve your own application while the ban is on.",
+  how:"<p><strong>Which bureau:</strong> ask the lender which credit reporting body it checks; you may only need to lift that one.</p><p><strong>Lifting:</strong> use the lift option on that body's ban form, or phone it, and confirm your ID. There's no fixed legal time limit, but removal is usually processed within one business day, so lift it 2 business days before you apply.</p><p><strong>Putting it back:</strong> once the application is settled, place a new ban the same way. It's usually in place the same or next business day and starts a new 21-day period, so add fresh calendar reminders.</p>"},
+ {id:"cr-code", s:"credit", lvl:1, e:"easy", h:"None",
+  t:"Never share the code your telco texts to approve moving your number",
+  why:"Australian telcos must verify your identity before moving your number to another provider, usually with a code sent to your phone. That code is the only thing approving the move.",
+  warn:"Scammers phone pretending to be your telco and ask you to read the code out. That code approves the transfer, and then your bank codes go to them. Your telco will never ask you for it."},
+ {id:"cr-report", s:"credit", lvl:2, e:"easy", h:"A few minutes",
+  t:"Check your free credit reports regularly",
+  why:"An enquiry you don't recognise means someone has applied for credit using your details.",
+  how:"Equifax and Experian each give a free report every 3 months; TaleFin lets you request yours whenever you need it. The bodies can hold different information, so check each. How often is up to you: every 3, 6 or 12 months all work, and alternating bodies spreads the effort.",
+  tool:"reportIcs"},
+ {id:"cr-telco", s:"credit", lvl:2, e:"easy", h:"None",
+  t:"Ask your mobile provider to add an account password or PIN",
+  why:"Your mobile number receives the SMS codes for many banks and accounts. Criminals contact telcos pretending to be you to move your number to a new SIM (a \"SIM swap\") or another provider, then receive your codes. An account password means anyone calling or visiting a store must also know it.",
+  how:"Call your telco or use its app and ask for a password or PIN on all account changes, including SIM replacements."},
+ {id:"cr-mygov", s:"credit", lvl:2, e:"easy", h:"None",
+  t:"Switch myGov to a passkey, an authenticator app or Digital ID instead of SMS codes",
+  why:"SMS codes can be intercepted through SIM swaps and fake sign-in pages. myGov now accepts standard authenticator apps such as Google Authenticator, Microsoft Authenticator, Apple Passwords or 1Password, as well as passkeys and Digital ID (myID).",
+  how:"myGov: Account settings, then Sign in settings. You can add one authenticator. Set up a second method as a backup. The old myGov Code Generator app is being retired; see <a href='#latest-mygov'>Latest</a>."},
+ {id:"cr-licence", s:"credit", lvl:3, e:"hard", h:"None ongoing",
+  t:"Replace your driver licence card if a breach exposed your licence and card numbers",
+  why:"Banks and telcos check ID through the national Document Verification Service, which needs both the licence number and the card number. A replacement card gets a new card number, so the stolen pair fails the check. Your licence number and expiry date stay the same.",
+  how:"<p><strong>When it's worth doing:</strong> states recommend replacing the card when both your licence number and card number were exposed. The licence number alone can't pass the check. If you've replaced or renewed your licence since you gave your details to the breached company, the card number has already changed.</p><p><strong>Cost:</strong> the normal replacement fee, but Queensland waives it for data breaches, and breached companies often reimburse it. Keep the breach notice and your receipt.</p><p><strong>Process:</strong> most states let you do it online and post the new card; a digital licence app can show the new card number straight away. You usually don't need a new photo for an online replacement; your state's site will tell you if you have to visit in person.</p><p><strong>Changing the licence number itself</strong> is a separate, harder process, usually only for proven identity theft with evidence such as a police report.</p>"+LICENCE_TABLE},
+
+ /* ---------- accounts ---------- */
+ {id:"ac-email", s:"accounts", lvl:1, e:"easy", h:"Low",
+  t:"Give your main email a unique password and app-based two-step sign-in",
+  why:"Your email can reset almost every other password. Whoever controls it controls the rest.",
+  how:"In your email account's security settings, turn on two-step verification with an authenticator app or passkey, and print the recovery codes."},
+ {id:"ac-hibp", s:"accounts", lvl:1, e:"easy", h:"None",
+  t:"Check haveibeenpwned.com and change passwords for any breached accounts",
+  why:"It shows which breaches your email appears in, so you know which passwords are already on criminals' lists."},
+ {id:"ac-pm", s:"accounts", lvl:2, e:"medium", h:"Lower than now",
+  t:"Use a password manager: KeePass or KeePassXC, Bitwarden, 1Password or Apple Passwords",
+  why:"Nobody can remember 100 unique passwords. A manager remembers them and fills them only on the real site, which also protects you from lookalike phishing sites.",
+  how:"<p><strong>Two kinds to choose from:</strong></p><ul><li><strong>KeePass and KeePassXC</strong> are free, open-source programs. All your passwords live in one encrypted database file that you keep, on your own computer or a USB stick; no company holds a copy. KeePass is made for Windows; KeePassXC runs on Windows, Mac and Linux, and both open the same kind of file. Phone apps that open the file are available. Because the file is yours, so is the backup: keep one main file and 1–2 backup copies (see the backup item in <a href='#backups'>Backups and recovery kit</a>).</li><li><strong>Bitwarden, 1Password and Apple Passwords</strong> keep an encrypted vault in the company's cloud and sync it to all your devices for you. Easier on several devices; you rely on the company and on the account's sign-in.</li></ul><p>Whichever you choose, protect it with a long passphrase (five or more random words) that you don't use anywhere else.</p>",
+  warn:"Fake copies of password managers that steal everything you store have been spread through search ads and lookalike sites (for example keeppaswrd.com). Download only from the addresses in <a href='#sites'>Official websites</a>."},
+ {id:"ac-unique", s:"accounts", lvl:2, e:"medium", h:"None with a manager",
+  t:"Give every important site its own password",
+  why:"Criminals take email and password pairs from one breach and try them on other sites (\"credential stuffing\"). Unique passwords make each breach a dead end."},
+ {id:"ac-2fa", s:"accounts", lvl:2, e:"medium", h:"Low",
+  t:"Switch to passkeys or an authenticator app instead of SMS codes where offered",
+  why:"SMS codes can be stolen through SIM swaps and fake sign-in pages. Passkeys can't be phished at all."},
+ {id:"ac-browser", s:"accounts", lvl:2, e:"easy", h:"Low",
+  t:"Keep only low-value sites in browser password savers (Edge, Chrome, Safari)",
+  why:"Password-stealing malware targets browser-saved passwords. Keep email, banking, government and any shop with a saved card or address in your password manager."},
+ {id:"ac-browsergen", s:"accounts", lvl:2, e:"easy", h:"None",
+  t:"Let the browser generate a unique password for every site it saves",
+  why:"Low-value sites still leak, and a reused password turns one leak into many."},
+ {id:"ac-sync", s:"accounts", lvl:2, e:"easy", h:"None",
+  t:"Protect the Microsoft, Google or Apple account your browser and cloud storage sync to",
+  why:"That account holds your synced passwords, your cloud files (possibly your password database) and often your email. Treat it like a master key: passkey or authenticator app, unique password, printed recovery codes."},
+
+ /* ---------- email ---------- */
+ {id:"em-recovery", s:"email", lvl:2, e:"easy", h:"None",
+  t:"Check every mailbox's recovery email and phone follow the upward rule",
+  why:"An account is only as safe as its recovery email. If your bank-reset mailbox recovers through a junk address, the junk address becomes the weak point."},
+ {id:"em-sso", s:"email", lvl:2, e:"easy", h:"Low",
+  t:"Use a separate login at shops instead of \"Sign in with Google\" or \"Sign in with Microsoft\"",
+  why:"Signing in with your main account ties every shop to it and spreads its address. Separate logins keep a problem at one shop contained."},
+ {id:"em-master", s:"email", lvl:3, e:"hard", h:"More inboxes",
+  t:"Create a private master-key mailbox for banks, government and account recovery",
+  why:"If your shopping or bills address leaks, scammers still don't know the address that can reset your money accounts.",
+  how:"Gmail or Outlook with a passkey or authenticator is very hard to break into. Proton Mail adds privacy (mail stored encrypted, no ad scanning) and keeps this mailbox separate from the account you use for everything else. Secure it before you use it."},
+ {id:"em-move", s:"email", lvl:3, e:"medium", h:"None",
+  t:"Move banks, myGov, ATO, telco, your Apple/Google/Microsoft account and password manager to the master-key address"},
+ {id:"em-bills", s:"email", lvl:3, e:"medium", h:"Another inbox",
+  t:"Create a bills mailbox and move each bill provider to it",
+  why:"Utilities and insurers are breached often. Fake-bill emails then reach only an inbox where you expect only bills, and never your master key."},
+ {id:"em-names", s:"email", lvl:3, e:"easy", h:"None",
+  t:"Choose mailbox names that don't reveal their purpose",
+  why:"An address like bills@ or banking@ tells a scammer which inbox to target.",
+  how:"<ul><li>Master key and bills: two unrelated words plus 3–4 digits (for example copper.tram4718), with no name, birth year or suburb.</li><li>Avoid words like bank, bills, secure, main, admin, private, finance.</li><li>No shared pattern between addresses (if personal is jsmith.home, jsmith.secure is the first guess).</li><li>Keep the master key a separate account: with Outlook, extra aliases sign in to the same account.</li><li>Use a generic display name, such as your first initial.</li></ul>"},
+ {id:"em-old", s:"email", lvl:3, e:"medium", h:"None",
+  t:"Move accounts off old or spare addresses (job sites, old signups), then close or lock them down",
+  why:"Forgotten mailboxes with old passwords are easy to take over, and can then reset other accounts.",
+  warn:"Never close an address while any account still uses it for sign-in or recovery, or you may be locked out of that account."},
+
+ /* ---------- aliases ---------- */
+ {id:"al-setup", s:"aliases", lvl:3, e:"medium", h:"Low",
+  t:"Set up an alias service on your shopping mailbox",
+  why:"Each shop gets its own address, so you can see who leaked it and switch just that one off.",
+  how:"<p><strong>iCloud Hide My Email</strong> (iPhone, needs iCloud+): Settings, your name, iCloud, Hide My Email, Create New Address. In Safari, tap the email field and choose Hide My Email.</p><p><strong>SimpleLogin</strong> (any device): sign up at simplelogin.io with your shopping email as the receiving mailbox, turn on two-step sign-in, install the browser extension or app, then click its icon in any sign-up form.</p><p><strong>Gmail \"+\" trick</strong> (free, weakest): use yourname+shopname@gmail.com. Spammers can strip the \"+\" part.</p>"},
+ {id:"al-keep", s:"aliases", lvl:3, e:"easy", h:"None",
+  t:"Use aliases for shops you keep an account with; send one-off signups to your junk mailbox",
+  why:"Free plans have a limited number of aliases, so save them for accounts that matter."},
+ {id:"al-never", s:"aliases", lvl:3, e:"easy", h:"None",
+  t:"Never use an alias for banks, myGov, ATO, telco or your password manager",
+  why:"If the alias service ever failed or closed, you could lose the email you need to recover those accounts."},
+ {id:"al-save", s:"aliases", lvl:3, e:"easy", h:"None",
+  t:"Save each alias in your password manager with that shop's login",
+  why:"You'll need the exact alias to sign in or reset the password."},
+ {id:"al-spam", s:"aliases", lvl:3, e:"easy", h:"Occasional",
+  t:"If an alias gets spam, move the shop to a new alias, then switch the old one off",
+  why:"Switching off first would lock you out of that shop's password resets."},
+ {id:"al-secure", s:"aliases", lvl:3, e:"easy", h:"None",
+  t:"Protect the alias service account with a unique password and two-step sign-in",
+  why:"If you lose that account, you lose every alias with it."},
+
+ /* ---------- companies ---------- */
+ {id:"co-blank", s:"companies", lvl:1, e:"easy", h:"None",
+  t:"Leave optional fields blank and skip loyalty programs you don't use",
+  why:"A company can't leak details it never collected."},
+ {id:"co-id", s:"companies", lvl:1, e:"easy", h:"None",
+  t:"When asked for ID, ask whether it can be sighted instead of copied",
+  why:"Copies of licences and passports kept on file are what make breaches dangerous for identity theft."},
+ {id:"co-list", s:"companies", lvl:2, e:"medium", h:"None",
+  t:"List every company that holds your details",
+  why:"You can't clean up what you've forgotten about.",
+  how:"Think through banks, insurers, telcos, utilities, retailers, loyalty programs, job sites, gyms and old employers. Searching your email for \"welcome\" or \"verify your email\" finds most of them."},
+ {id:"co-close", s:"companies", lvl:2, e:"medium", h:"None",
+  t:"Close dormant accounts and ask for your data to be deleted",
+  why:"Accounts at companies you no longer use are pure risk: they can still be breached."},
+ {id:"co-letter", s:"companies", lvl:2, e:"medium", h:"None",
+  t:"Send the access and deletion letter to former providers",
+  why:"Companies must destroy information they no longer need, but many only act when asked.",
+  how:"Use the template in <a href='#letter'>Letter: access and deletion request</a> and note the date in its tracker."},
+ {id:"co-oaic", s:"companies", lvl:2, e:"medium", h:"None",
+  t:"Complain to the OAIC if a company doesn't respond within 30 days",
+  why:"The OAIC is the regulator that can make a company respond."},
+ {id:"co-name", s:"companies", lvl:3, e:"easy", h:"None",
+  t:"Use a slightly different name or initial for each loyalty program",
+  why:"When scam mail arrives addressed to that variation, you know which company leaked it."},
+
+ /* ---------- scams ---------- */
+ {id:"sc-hangup", s:"scams", lvl:1, e:"easy", h:"None",
+  t:"Hang up on anyone claiming to be your bank, the ATO or your telco, and call back on the official number",
+  why:"Breached details make scam calls sound genuine. Real organisations won't mind you calling back.",
+  warn:"Scammers can make your phone display a real organisation's number or name, and can text into the same message thread as your bank. Neither proves the call or message is genuine."},
+ {id:"sc-code", s:"scams", lvl:1, e:"easy", h:"None",
+  t:"Agree a family code word for emergency calls and messages",
+  why:"AI can clone a voice from a few seconds of audio, making \"I've lost my phone, send money\" calls convincing. A word only the family knows defeats them."},
+ {id:"sc-update", s:"scams", lvl:1, e:"easy", h:"None",
+  t:"Turn on automatic updates for phone, computer and router",
+  why:"Updates fix the security holes criminals use to break in."},
+ {id:"sc-remote", s:"scams", lvl:1, e:"easy", h:"None",
+  t:"Never install remote-access apps (AnyDesk, TeamViewer) because a caller asked",
+  why:"These apps hand the caller full control of your device, including your banking.",
+  warn:"Callers posing as your bank, telco, Microsoft or the NBN often say your device or account has been hacked and that they need to \"fix\" it remotely. Hang up."},
+ {id:"sc-social", s:"scams", lvl:2, e:"easy", h:"None",
+  t:"Remove birthday, workplace, pets' names and schools from social media",
+  why:"These are common security answers and identity checks."},
+ {id:"sc-router", s:"scams", lvl:2, e:"easy", h:"None",
+  t:"Change the router's default admin password",
+  why:"Default router passwords are published online."},
+ {id:"sc-mail", s:"scams", lvl:2, e:"easy", h:"None",
+  t:"Lock your letterbox and shred financial mail",
+  why:"Mail theft is still a common start for identity fraud."},
+ {id:"sc-silent", s:"scams", lvl:3, e:"hard", h:"None",
+  t:"Consider silent enrolment on the electoral roll if you have a safety reason",
+  why:"It hides your address from the public roll. You need to show a real risk to your safety or your family's."},
+
+ /* ---------- backups ---------- */
+ {id:"bk-codes", s:"backups", lvl:1, e:"easy", h:"None",
+  t:"Print recovery codes for your main email, Apple/Google/Microsoft account and password manager",
+  why:"If you lose your phone or authenticator, these codes are how you get back in."},
+ {id:"bk-kit", s:"backups", lvl:1, e:"easy", h:"None",
+  t:"Write a recovery kit and seal it somewhere safe",
+  why:"One envelope that gets you back into everything after a lost phone, a fire or a lockout.",
+  how:"<ul><li>Password manager master password and recovery code</li><li>Main email address, password and recovery codes</li><li>The email address your myID uses (setting up with a different one locks your myID)</li><li>Apple/Google/Microsoft recovery codes and your telco account PIN</li><li>Bank fraud phone numbers and your phone's IMEI number</li></ul><p>Keep it in a sealed envelope in a fire-resistant box at home; a second copy can go with a trusted person.</p>"},
+ {id:"bk-export", s:"backups", lvl:2, e:"easy", h:"A few minutes every 3–12 months",
+  t:"Keep one main password database and 1–2 encrypted backup copies, refreshed every 3, 6 or 12 months",
+  why:"If your computer dies, the file is damaged, ransomware locks it or a cloud account is lost, a recent backup is the only way back into every account. A second copy kept away from home also covers fire and burglary.",
+  how:"<ul><li><strong>One main file:</strong> only ever add or change passwords in the main database. Treat every other copy as a backup, never a working copy; editing two copies leaves you with two different versions.</li><li><strong>Backup 1:</strong> a USB stick at home, kept with the recovery kit.</li><li><strong>Backup 2 (optional):</strong> a USB stick with a trusted person or at another address.</li><li><strong>Refresh:</strong> copy the main file over the backups on a schedule that suits how often you add accounts: every 3 months if often, every 6 or 12 months if rarely. Also refresh after a big change, such as a new bank. Write the date on each stick.</li><li><strong>Test:</strong> after copying, open the backup with your master password to check it works.</li></ul><p><strong>By manager:</strong> KeePass/KeePassXC: copy the database file itself, and use the Argon2 setting with a long passphrase, because anyone who gets the file can try to guess the password offline. Bitwarden: export as .json (Encrypted), password protected. 1Password: print the Emergency Kit. Apple and Google Passwords: syncing to your account is the backup.</p>",
+  warn:"Never keep an unencrypted export (.csv or plain .json): it is every password in readable form. Only keep encrypted backups, and store the sticks somewhere safe.",
+  tool:"backupIcs"},
+ {id:"bk-auth", s:"backups", lvl:2, e:"easy", h:"None",
+  t:"Turn on cloud backup in your authenticator app",
+  why:"Without it, a lost phone means resetting two-step sign-in on every account."},
+ {id:"bk-test", s:"backups", lvl:2, e:"medium", h:"Once a year",
+  t:"Once a year, test the kit by signing in on a spare device using only the kit",
+  why:"A backup you haven't tested is a hope, not a backup."},
+ {id:"bk-passkey", s:"backups", lvl:3, e:"medium", h:"Low",
+  t:"Add a second passkey or a hardware security key to your main email",
+  why:"Passkeys can't be exported as a reliable backup file, so a second one on another device is the backup."},
+
+ /* ---------- phone ---------- */
+ {id:"ph-pass", s:"phone", lvl:1, e:"easy", h:"Low",
+  t:"Use a 6-digit or longer phone passcode that isn't a birthday or pattern",
+  why:"Your phone opens your email, banking apps and codes."},
+ {id:"ph-find", s:"phone", lvl:1, e:"easy", h:"None",
+  t:"Turn on Find My (iPhone) or Find Hub (Android)",
+  why:"Lets you lock or erase a lost phone from another device."},
+ {id:"ph-sim", s:"phone", lvl:1, e:"easy", h:"Low",
+  t:"Set a SIM PIN",
+  why:"Stops a thief putting your SIM in another phone to receive your codes."},
+ {id:"ph-theft", s:"phone", lvl:2, e:"easy", h:"Low",
+  t:"Turn on Stolen Device Protection (iPhone) or Theft Protection (Android)",
+  why:"Requires Face ID or your fingerprint for sensitive changes, even if a thief watched you type your passcode."},
+ {id:"ph-imei", s:"phone", lvl:2, e:"easy", h:"None",
+  t:"Record your phone's IMEI number (dial *#06#) in your recovery kit",
+  why:"Your telco needs it to block a stolen handset."},
+
+ /* ---------- legacy ---------- */
+ {id:"lg-will", s:"legacy", lvl:2, e:"medium", h:"None",
+  t:"Make or update your will and enduring power of attorney, and mention your digital accounts",
+  why:"A will covers what happens after you die. An enduring power of attorney lets someone you choose manage your money if you can't, for example after a stroke; without one, your family may need a tribunal order. Some states also have an enduring guardian for health and lifestyle decisions.",
+  how:"Names and forms differ between states. Use a lawyer, your state's public trustee or legal aid. Don't write passwords in the will, because many people may read it. Instead, leave a sealed note with your executor saying where the recovery kit is."},
+ {id:"lg-contact", s:"legacy", lvl:2, e:"easy", h:"None",
+  t:"Add an Apple Legacy Contact or set up Google's Inactive Account Manager",
+  why:"Lets a trusted person access your photos and account data after your death without needing your password.",
+  how:"iPhone: Settings, your name, Sign-In & Security, Legacy Contact. Google: myaccount.google.com/inactive."},
+ {id:"lg-emergency", s:"legacy", lvl:2, e:"medium", h:"None",
+  t:"Give a trusted person emergency access to your passwords",
+  why:"Without it, the person handling your affairs may be locked out of everything.",
+  how:"Bitwarden and 1Password have emergency access features on some plans. With a KeePass file, tell the person where the recovery kit and a backup copy of the file are."},
+ {id:"lg-list", s:"legacy", lvl:2, e:"medium", h:"None",
+  t:"Keep a list of your banks, super fund, insurers and key accounts with your will",
+  why:"Executors often don't know which accounts exist."},
+
+ /* ---------- prepare ---------- */
+ {id:"pr-card", s:"prepare", lvl:1, e:"easy", h:"None",
+  t:"Carry one physical card, not only your phone wallet",
+  why:"A flat or lost phone shouldn't leave you unable to pay."},
+ {id:"pr-cash", s:"prepare", lvl:2, e:"easy", h:"None",
+  t:"Keep cash for 1–2 weeks of essentials, in $10, $20 and $50 notes plus coins",
+  why:"Card systems and phone networks do go down. Shops may not be able to give change during an outage.",
+  how:"Groceries, fuel and medicines only; $300–$1,000 suits many households. Bills paid by direct debit don't need cash."},
+ {id:"pr-store", s:"prepare", lvl:2, e:"easy", h:"None",
+  t:"Store the cash hidden and fire-resistant, and check your contents insurance cash limit",
+  why:"Many policies only cover a few hundred dollars of cash."},
+ {id:"pr-bank", s:"prepare", lvl:2, e:"medium", h:"None",
+  t:"Open an account at a second, unrelated bank with its own physical card",
+  why:"A hack or outage at one bank then doesn't cut you off. Ideally use a different card network (one Visa, one Mastercard). Check the banks aren't owned by the same group."},
+ {id:"pr-power", s:"prepare", lvl:2, e:"easy", h:"None",
+  t:"Keep a charged power bank at home",
+  why:"Keeps your phone, and your banking and two-step codes, working through a power outage."},
+ {id:"pr-numbers", s:"prepare", lvl:2, e:"easy", h:"None",
+  t:"Keep bank, telco and IDCARE phone numbers on paper",
+  why:"You'll need them most when your phone or computer isn't working."},
+
+ /* ---------- review ---------- */
+ {id:"rv-calendar", s:"review", lvl:2, e:"easy", h:"10 minutes a month",
+  t:"Add the monthly, 3-monthly and yearly review reminders to your calendar",
+  why:"Credit bans lapse and recovery kits go stale unless something reminds you.",
+  tool:"reviewIcs"}
+];
+
+var SITES = [
+ {group:"Password managers and email", rows:[
+  ["KeePass","https://keepass.info/","keepass.info"],
+  ["KeePassXC","https://keepassxc.org/","keepassxc.org"],
+  ["Bitwarden","https://bitwarden.com/","bitwarden.com"],
+  ["1Password","https://1password.com/","1password.com"],
+  ["Proton Mail","https://proton.me/mail","proton.me/mail"],
+  ["SimpleLogin","https://simplelogin.io/","simplelogin.io"],
+  ["Firefox Relay","https://relay.firefox.com/","relay.firefox.com"],
+  ["Microsoft account security","https://account.microsoft.com/security","account.microsoft.com/security"],
+  ["Google account security","https://myaccount.google.com/security","myaccount.google.com/security"],
+  ["Apple account","https://account.apple.com/","account.apple.com"],
+  ["Check if your email was breached","https://haveibeenpwned.com/","haveibeenpwned.com"]]},
+ {group:"Credit bans and credit reports", rows:[
+  ["Experian credit ban","https://www.experian.com.au/consumer/request-a-ban","experian.com.au/consumer/request-a-ban","1300 783 684"],
+  ["Experian free credit report","https://www.experian.com.au/order-credit-report","experian.com.au/order-credit-report","1300 783 684"],
+  ["Equifax credit ban","https://www.equifax.com.au/ban","equifax.com.au/ban","138 332"],
+  ["Equifax free credit report","https://www.equifax.com.au/","equifax.com.au","138 332"],
+  ["TaleFin credit ban and credit file","https://www.talefin.com/consumer-portal/consumer-support","talefin.com/consumer-portal"]]},
+ {group:"Government and help", rows:[
+  ["IDCARE (identity theft help)","https://www.idcare.org/","idcare.org","1800 595 160"],
+  ["ReportCyber (report cybercrime to police)","https://www.cyber.gov.au/report","cyber.gov.au/report","1300 292 371"],
+  ["Scamwatch","https://www.scamwatch.gov.au/","scamwatch.gov.au"],
+  ["OAIC privacy complaint","https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us","oaic.gov.au","1300 363 992"],
+  ["myGov","https://my.gov.au/","my.gov.au"],
+  ["myID","https://www.myid.gov.au/","myid.gov.au"],
+  ["Licence replacement, every state","https://www.nsw.gov.au/id-support-nsw/get-support/recover-your-id","nsw.gov.au (ID Support NSW)"]]},
+ {group:"Banks and cards", rows:[
+  ["Westpac","https://www.westpac.com.au/","westpac.com.au"],
+  ["St.George","https://www.stgeorge.com.au/","stgeorge.com.au"],
+  ["Bank of Melbourne","https://www.bankofmelbourne.com.au/","bankofmelbourne.com.au"],
+  ["BankSA","https://www.banksa.com.au/","banksa.com.au"],
+  ["ANZ","https://www.anz.com.au/","anz.com.au"],
+  ["NAB","https://www.nab.com.au/","nab.com.au"],
+  ["ING","https://www.ing.com.au/","ing.com.au"],
+  ["CommBank","https://www.commbank.com.au/","commbank.com.au"],
+  ["ubank","https://www.ubank.com.au/","ubank.com.au"],
+  ["Revolut","https://www.revolut.com/en-AU/","revolut.com/en-AU"],
+  ["Wise","https://wise.com/au/","wise.com/au"],
+  ["Bankwest virtual cards","https://www.bankwest.com.au/virtual-cards","bankwest.com.au/virtual-cards"]]}
+];
+
+/* =====================================================================
+   APP. You shouldn't need to edit below here.
+   ===================================================================== */
+(function(){
+  var DONE_KEY = 'pdsc-done-v2', PLAN_KEY = 'pdsc-plan-v2', UI_KEY = 'pdsc-ui-v2';
+  var EFFORT_RANK = {easy:0, medium:1, hard:2};
+  var EFFORT_LABEL = {easy:'Easy', medium:'Medium', hard:'Hard'};
+  var PLAN_NAMES = {1:'Level 1', 2:'Levels 1 and 2', 3:'All levels'};
+  var secById = {}; SECTIONS.forEach(function(s, i){ s.order = i; secById[s.id] = s; });
+  ITEMS.forEach(function(it, i){ it.order = i; });
+
+  function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
+  function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+  var done = load(DONE_KEY, {});
+  var plan = load(PLAN_KEY, null);
+  var ui = load(UI_KEY, {view:'plan', order:'rec'});
+  var firstVisit = plan === null;
+  var openState = ui.open || {};
+  function isOpen(key, def){ return Object.prototype.hasOwnProperty.call(openState, key) ? openState[key] : def; }
+  function saveOpen(){ ui.open = openState; store(UI_KEY, ui); }
+  if (firstVisit) { plan = {}; ITEMS.forEach(function(it){ if (it.lvl === 1) plan[it.id] = true; }); }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function para(s){ if (!s) return ''; return /^\s*</.test(s) ? s : '<p>' + s + '</p>'; }
+  function sorted(list){
+    return list.slice().sort(function(a, b){
+      if (ui.order === 'easy') { var d = EFFORT_RANK[a.e] - EFFORT_RANK[b.e]; if (d) return d; }
+      return a.order - b.order;
+    });
+  }
+  /* Plan view and PDF: within a topic, lower levels first (or easiest first, then level). */
+  function planSorted(list){
+    return list.slice().sort(function(a, b){
+      if (ui.order === 'easy') { var d = EFFORT_RANK[a.e] - EFFORT_RANK[b.e]; if (d) return d; }
+      return (a.lvl - b.lvl) || (a.order - b.order);
+    });
+  }
+  /* Which level preset matches the plan: 1, 2, 3, 0 (empty) or null (custom). */
+  function getPreset(){
+    var r = null;
+    [1,2,3,0].some(function(n){ if (ITEMS.every(function(it){ return !!plan[it.id] === (it.lvl <= n); })) { r = n; return true; } return false; });
+    return r;
+  }
+  /* Scroll so el sits just below the sticky toolbar. onlyIfPast: only when the reader is already below that point. */
+  function scrollToEl(el, onlyIfPast){
+    var bar = document.querySelector('.toolbar');
+    var y = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.offsetHeight : 0) - 8);
+    if (onlyIfPast && window.pageYOffset <= y) return;
+    window.scrollTo({top:y, behavior:onlyIfPast ? 'auto' : 'smooth'});
+  }
+
+  /* ---------- tools (calendar files) ---------- */
+  function intervalPicker(attr, label){
+    return '<label>' + label + ' every <select ' + attr + '><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></label>';
+  }
+  function toolHtml(it){
+    if (it.tool === 'banIcs') return '<div class="inline-tools noprint"><button type="button" data-ics="ban">Add ban reminders to my calendar</button><span class="status">Day 15 reminder to extend, then a yearly reminder. Click on the day you place the ban.</span></div>';
+    if (it.tool === 'reportIcs') return '<div class="inline-tools noprint">' + intervalPicker('data-report-int', 'Remind me') + '<button type="button" data-ics="report">Add to my calendar</button></div>';
+    if (it.tool === 'reviewIcs') return '<div class="inline-tools noprint"><button type="button" data-ics="review">Add review reminders to my calendar</button><span class="status">Monthly, every 3 months and yearly.</span></div>';
+    if (it.tool === 'backupIcs') return '<div class="inline-tools noprint">' + intervalPicker('data-backup-int', 'Remind me to refresh backups') + '<button type="button" data-ics="backup">Add to my calendar</button></div>';
+    return '';
+  }
+
+  /* Each item: title on one line, then tags and the Details toggle on one line, then the details (hidden unless shown). */
+  function itemHtml(it, mode){
+    var inPlan = !!plan[it.id], isDone = !!done[it.id];
+    var hasMore = !!(it.why || it.how || it.tool || it.warn || it.limits);
+    var showMore = hasMore && !!ui.details;
+    var meta = '<span class="tag ' + it.e + '">' + EFFORT_LABEL[it.e] + '</span>' +
+      '<span>Hassle: ' + esc(it.h || 'None') + '</span>' +
+      '<span class="tag lvl">Level ' + it.lvl + '</span>';
+    if (it.warn) meta += '<span class="tag warn">Warning</span>';
+    if (hasMore) meta += '<button type="button" class="moretog" aria-expanded="' + showMore + '">Details</button>';
+    if (mode === 'topics') meta += '<button type="button" class="planbtn noprint" data-toggleplan="' + it.id + '">' + (inPlan ? 'Remove from plan' : 'Add to plan') + '</button>';
+    var more = '';
+    if (hasMore) {
+      more = '<div class="morebody"' + (showMore ? '' : ' hidden') + '>' +
+        (it.why ? '<p><strong>Why:</strong> ' + it.why + '</p>' : '') +
+        (it.warn ? '<div class="warnbox"><strong>Warning:</strong> ' + it.warn + '</div>' : '') +
+        (it.how ? (/^\s*</.test(it.how) ? it.how : '<p><strong>How:</strong> ' + it.how + '</p>') : '') +
+        (it.limits ? '<div class="limitbox"><strong>Limits:</strong> ' + it.limits + '</div>' : '') +
+        toolHtml(it) + '</div>';
+    }
+    return '<li class="item' + (isDone ? ' isdone' : '') + (mode === 'topics' && !inPlan ? ' notinplan' : '') + '" data-id="' + it.id + '">' +
+      '<div class="row"><input type="checkbox" class="done" data-id="' + it.id + '"' + (isDone ? ' checked' : '') + ' aria-label="Done: ' + esc(it.t) + '">' +
+      '<div class="main"><div class="txt">' + esc(it.t) + '</div><div class="meta">' + meta + '</div>' + more + '</div></div></li>';
+  }
+
+  /* ---------- views ---------- */
+  var planView = document.getElementById('planView');
+  var topicsView = document.getElementById('topicsView');
+  var viewsEl = document.getElementById('views');
+
+  function renderPlan(){
+    var chosen = ITEMS.filter(function(it){ return plan[it.id]; });
+    if (!chosen.length) {
+      planView.innerHTML = '<div class="panel empty">Your plan is empty. Choose a level with <strong>Plan</strong> in the toolbar, or <button type="button" id="emptyChoose">customise items</button>.</div>';
+      document.getElementById('emptyChoose').onclick = openPlanner;
+      return;
+    }
+    var preset = getPreset();
+    var name = PLAN_NAMES[preset] || 'My plan (custom)';
+    var inner = '<p class="planhint noprint">Level 1 covers the biggest risks in about an hour; Levels 2 and 3 add more protection for more setup. Change your plan with <strong>Plan</strong> in the toolbar.</p>';
+    SECTIONS.forEach(function(s){
+      var sl = planSorted(chosen.filter(function(it){ return it.s === s.id; }));
+      if (!sl.length) return;
+      var key = 'p-' + s.id;
+      inner += '<details class="grp sec" data-key="' + key + '"' + (isOpen(key, true) ? ' open' : '') + '><summary><h3>' + esc(s.title) + '</h3><span class="count" data-count="' + key + '"></span></summary><ul class="items">' +
+        sl.map(function(it){ return itemHtml(it, 'plan'); }).join('') + '</ul></details>';
+    });
+    planView.innerHTML = '<details class="grp lvl" data-key="pAll"' + (isOpen('pAll', true) ? ' open' : '') + '><summary><h2>' + esc(name) + '</h2><span class="count" data-count="pAll"></span></summary>' + inner + '</details>';
+  }
+
+  function renderTopics(){
+    topicsView.innerHTML = SECTIONS.map(function(s){
+      var list = sorted(ITEMS.filter(function(it){ return it.s === s.id; }));
+      return '<details class="section" data-key="t-' + s.id + '" id="' + s.id + '"' + (isOpen('t-' + s.id, false) ? ' open' : '') + '><summary><h2>' + esc(s.title) + '</h2><span class="count"></span></summary><div class="body">' +
+        (s.intro || '') + '<ul class="items">' + list.map(function(it){ return itemHtml(it, 'topics'); }).join('') + '</ul></div></details>';
+    }).join('');
+  }
+
+  function renderPlanner(){
+    var html = '<tr><th class="inc">In plan</th><th>Item</th><th>Level</th><th>Effort</th><th>Hassle</th></tr>';
+    SECTIONS.forEach(function(s){
+      html += '<tr class="sechead"><td></td><td colspan="4">' + esc(s.title) + '</td></tr>';
+      ITEMS.filter(function(it){ return it.s === s.id; }).forEach(function(it){
+        html += '<tr><td class="inc"><input type="checkbox" data-plan="' + it.id + '"' + (plan[it.id] ? ' checked' : '') + ' aria-label="Include: ' + esc(it.t) + '"></td><td>' + esc(it.t) + '</td><td>' + it.lvl + '</td><td><span class="tag ' + it.e + '">' + EFFORT_LABEL[it.e] + '</span></td><td>' + esc(it.h || 'None') + '</td></tr>';
+      });
+    });
+    document.getElementById('plannerTable').innerHTML = html;
+  }
+
+  function renderSites(){
+    document.getElementById('sitesBody').innerHTML = SITES.map(function(g){
+      var hasPhone = g.rows.some(function(r){ return r[3]; });
+      return '<h3>' + esc(g.group) + '</h3><div class="tablewrap"><table><tr><th>Service</th><th>Official address</th>' + (hasPhone ? '<th>Phone</th>' : '') + '</tr>' +
+        g.rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td><a href="' + r[1] + '">' + esc(r[2]) + '</a></td>' + (hasPhone ? '<td>' + esc(r[3] || '') + '</td>' : '') + '</tr>'; }).join('') +
+        '</table></div>';
+    }).join('');
+  }
+
+  function update(){
+    var chosen = ITEMS.filter(function(it){ return plan[it.id]; });
+    var d = chosen.filter(function(it){ return done[it.id]; }).length;
+    var pct = chosen.length ? Math.round(d / chosen.length * 100) : 0;
+    document.getElementById('bar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = d + ' of ' + chosen.length + ' in your plan done';
+    document.getElementById('planCount').textContent = chosen.length + ' of ' + ITEMS.length + ' items chosen';
+    planView.querySelectorAll('[data-count]').forEach(function(el){
+      var k = el.getAttribute('data-count'), sid = k === 'pAll' ? null : k.slice(2);
+      var list = chosen.filter(function(it){ return !sid || it.s === sid; });
+      var dn = list.filter(function(it){ return done[it.id]; }).length;
+      el.textContent = dn + ' of ' + list.length + ' done';
+      el.classList.toggle('complete', list.length > 0 && dn === list.length);
+    });
+    var preset = getPreset();
+    document.getElementById('planSel').value = PLAN_NAMES[preset] ? String(preset) : 'custom';
+    document.getElementById('quickState').textContent = preset === null ? 'Custom plan' : (preset === 0 ? 'Nothing chosen' : PLAN_NAMES[preset]);
+    topicsView.querySelectorAll('details.section').forEach(function(sec){
+      var list = ITEMS.filter(function(it){ return it.s === sec.id && plan[it.id]; });
+      var c = sec.querySelector('summary .count');
+      var dn = list.filter(function(it){ return done[it.id]; }).length;
+      c.textContent = list.length ? dn + ' / ' + list.length + ' in plan' : 'none in plan';
+      c.classList.toggle('complete', list.length > 0 && dn === list.length);
+    });
+  }
+
+  function renderAll(){ renderPlan(); renderTopics(); renderPlanner(); update(); }
+
+  function setView(v){
+    ui.view = v; store(UI_KEY, ui);
+    planView.hidden = v !== 'plan';
+    topicsView.hidden = v !== 'topics';
+    document.getElementById('viewPlan').setAttribute('aria-pressed', v === 'plan');
+    document.getElementById('viewTopics').setAttribute('aria-pressed', v === 'topics');
+  }
+
+  function openPlanner(){
+    var p = document.getElementById('plannerSec');
+    p.open = true;
+    setTimeout(function(){ scrollToEl(p); }, 0);
+  }
+
+  /* ---------- item details ---------- */
+  function setMore(li, open){
+    var body = li.querySelector('.morebody'), tog = li.querySelector('.moretog');
+    if (!body || !tog) return;
+    body.hidden = !open;
+    tog.setAttribute('aria-expanded', open);
+  }
+  var detailsBtn = document.getElementById('detailsAll');
+  function updateDetailsBtn(){
+    detailsBtn.textContent = ui.details ? 'Hide all details' : 'Show all details';
+    detailsBtn.setAttribute('aria-pressed', !!ui.details);
+  }
+  /* Show or hide the details of every item in both views. Showing also opens the topic folders so the reader can read straight down. */
+  function setAllDetails(open){
+    ui.details = open; store(UI_KEY, ui);
+    document.querySelectorAll('#views li.item').forEach(function(li){ setMore(li, open); });
+    if (open) setAll(true, true);
+    updateDetailsBtn();
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (t.classList && t.classList.contains('done')) {
+      var id = t.getAttribute('data-id');
+      if (t.checked) done[id] = true; else delete done[id];
+      store(DONE_KEY, done);
+      document.querySelectorAll('li.item[data-id="' + id + '"]').forEach(function(li){
+        li.classList.toggle('isdone', t.checked);
+        var cb = li.querySelector('input.done'); if (cb) cb.checked = t.checked;
+      });
+      update();
+    } else if (t.hasAttribute && t.hasAttribute('data-plan')) {
+      var pid = t.getAttribute('data-plan');
+      if (t.checked) plan[pid] = true; else delete plan[pid];
+      store(PLAN_KEY, plan);
+      renderPlan(); renderTopics(); update();
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    var mt = e.target.closest('.moretog');
+    if (mt) {
+      var mli = mt.closest('li.item');
+      setMore(mli, mt.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+    var tp = e.target.closest('[data-toggleplan]');
+    if (tp) {
+      var id = tp.getAttribute('data-toggleplan');
+      if (plan[id]) delete plan[id]; else plan[id] = true;
+      store(PLAN_KEY, plan);
+      var li = tp.closest('li.item');
+      li.classList.toggle('notinplan', !plan[id]);
+      tp.textContent = plan[id] ? 'Remove from plan' : 'Add to plan';
+      renderPlan(); renderPlanner(); update();
+      return;
+    }
+    var ics = e.target.closest('[data-ics]');
+    if (ics) { makeIcs(ics.getAttribute('data-ics'), ics); return; }
+    var a = e.target.closest('a[href^="#"]');
+    if (a) {
+      var hash = a.getAttribute('href');
+      if (hash.length < 2) return;
+      e.preventDefault();
+      openTarget(hash.slice(1));
+    }
+  });
+
+  function openTarget(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (topicsView.contains(el) && ui.view !== 'topics') setView('topics');
+    var d = el.tagName === 'DETAILS' ? el : el.closest('details.section');
+    if (d) d.open = true;
+    setTimeout(function(){ scrollToEl(el); }, 0);
+  }
+
+  /* Plan menu in the toolbar: a level applies straight away; "Customise items…" opens the item picker. */
+  var planSel = document.getElementById('planSel');
+  planSel.onchange = function(){
+    var v = planSel.value;
+    if (v === 'edit') { update(); openPlanner(); return; }
+    var n = +v;
+    if (!PLAN_NAMES[n]) { update(); return; }
+    if (getPreset() === null && !confirm('Replace your custom plan with ' + PLAN_NAMES[n] + '? Your ticks are kept.')) { update(); return; }
+    plan = {};
+    ITEMS.forEach(function(it){ if (it.lvl <= n) plan[it.id] = true; });
+    store(PLAN_KEY, plan);
+    renderAll();
+    setView('plan');
+    scrollToEl(viewsEl, true);
+  };
+  document.getElementById('clearPlan').onclick = function(){
+    plan = {};
+    store(PLAN_KEY, plan);
+    renderAll();
+  };
+  document.addEventListener('toggle', function(e){
+    var d = e.target;
+    if (d.getAttribute && d.getAttribute('data-key')) { openState[d.getAttribute('data-key')] = d.open; saveOpen(); }
+  }, true);
+  function setAll(open, noScroll){
+    var root = ui.view === 'plan' ? planView : topicsView;
+    root.querySelectorAll('details[data-key]').forEach(function(d){ d.open = open; openState[d.getAttribute('data-key')] = open; });
+    saveOpen();
+    /* Collapsing shortens the page; bring the reader back to the top of the checklist instead of the page bottom. */
+    if (!open && !noScroll) scrollToEl(viewsEl, true);
+  }
+  document.getElementById('expandAll').onclick = function(){ setAll(true); };
+  document.getElementById('collapseAll').onclick = function(){ setAll(false); };
+  detailsBtn.onclick = function(){ setAllDetails(!ui.details); };
+  document.getElementById('donePlannerTop').onclick = function(){ document.getElementById('donePlanner').onclick(); };
+  document.getElementById('donePlanner').onclick = function(){
+    document.getElementById('plannerSec').open = false;
+    setView('plan');
+    scrollToEl(viewsEl);
+  };
+  document.getElementById('viewPlan').onclick = function(){ setView('plan'); };
+  document.getElementById('viewTopics').onclick = function(){ setView('topics'); };
+  var orderSel = document.getElementById('order');
+  orderSel.value = ui.order;
+  orderSel.onchange = function(){ ui.order = orderSel.value; store(UI_KEY, ui); renderPlan(); renderTopics(); update(); };
+
+  document.getElementById('resetBtn').onclick = function(){
+    if (!confirm('Clear your ticks and go back to the Level 1 plan on this device?')) return;
+    done = {}; plan = {};
+    ITEMS.forEach(function(it){ if (it.lvl === 1) plan[it.id] = true; });
+    store(DONE_KEY, done); store(PLAN_KEY, plan);
+    renderAll();
+  };
+
+  /* ---------- print ---------- */
+  var reopened = [];
+  window.addEventListener('beforeprint', function(){
+    reopened = [];
+    var root = ui.view === 'plan' ? planView : topicsView;
+    root.querySelectorAll('details').forEach(function(d){ if (!d.open) { d.open = true; reopened.push(d); } });
+    document.querySelectorAll('#breach, #sites').forEach(function(d){ if (!d.open) { d.open = true; reopened.push(d); } });
+  });
+  window.addEventListener('afterprint', function(){ reopened.forEach(function(d){ d.open = false; }); });
+  document.getElementById('printBtn').onclick = function(){ window.print(); };
+
+  /* ---------- letter ---------- */
+  document.getElementById('copyLetter').onclick = function(){
+    var text = document.getElementById('letterText').textContent;
+    var msg = document.getElementById('copyMsg');
+    function ok(){ msg.textContent = 'Copied.'; setTimeout(function(){ msg.textContent = ''; }, 2500); }
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch(e){ msg.textContent = 'Select the letter and copy it manually.'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+  };
+
+  /* ---------- calendar (.ics) ---------- */
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function ymd(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function addMonths(d, n){ var x = new Date(d); var day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + n); var last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(day, last)); return x; }
+  function icsText(s){ return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function fold(line){ var out = []; while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); } out.push(line); return out.join('\r\n'); }
+  function buildIcs(events){
+    var now = new Date(), stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + 'Z';
+    var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Personal Data Security Checklist//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    events.forEach(function(ev, i){
+      L.push('BEGIN:VEVENT', 'UID:' + stamp + '-' + i + '-' + Math.random().toString(36).slice(2) + '@data-security-checklist',
+        'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(ev.date), 'DTEND;VALUE=DATE:' + ymd(addDays(ev.date, 1)),
+        'SUMMARY:' + icsText(ev.title), 'DESCRIPTION:' + icsText(ev.desc));
+      if (ev.rrule) L.push('RRULE:' + ev.rrule);
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(ev.title), 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT');
+    });
+    L.push('END:VCALENDAR');
+    return L.map(fold).join('\r\n') + '\r\n';
+  }
+  function download(name, data, type){
+    var blob = new Blob([data], {type:type});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+  function makeIcs(kind, btn){
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var ev = [], sel, n;
+    if (kind === 'ban') {
+      var d15 = addDays(today, 15);
+      ev.push({date:d15, title:'Extend credit ban', desc:'Your first 21-day credit ban ends in about 6 days. Ask Equifax or Experian to extend it and pass the extension to the other credit reporting bodies (including TaleFin).'});
+      ev.push({date:addMonths(d15, 11), rrule:'FREQ=YEARLY', title:'Extend credit ban for another 12 months', desc:'Ask Equifax or Experian to extend your credit ban before it ends and pass it to the other bodies. Check the end date in each confirmation.'});
+      download('credit-ban-reminders.ics', buildIcs(ev), 'text/calendar');
+    } else if (kind === 'report') {
+      sel = btn.parentNode.querySelector('[data-report-int]');
+      n = sel ? +sel.value : 3;
+      ev.push({date:addMonths(today, n), rrule:'FREQ=MONTHLY;INTERVAL=' + n, title:'Check your free credit reports', desc:'Request your free credit reports (Equifax, Experian, TaleFin) and look for enquiries you did not make.'});
+      download('credit-report-reminder.ics', buildIcs(ev), 'text/calendar');
+    } else if (kind === 'backup') {
+      sel = btn.parentNode.querySelector('[data-backup-int]');
+      n = sel ? +sel.value : 3;
+      ev.push({date:addMonths(today, n), rrule:'FREQ=MONTHLY;INTERVAL=' + n, title:'Refresh password database backups', desc:'Copy your main password database over each backup copy (USB sticks), write the date on each, and open one backup with your master password to check it works. Keep only encrypted backups.'});
+      download('password-backup-reminder.ics', buildIcs(ev), 'text/calendar');
+    } else if (kind === 'review') {
+      ev.push({date:addMonths(today, 1), rrule:'FREQ=MONTHLY', title:'Monthly security check', desc:'Scan bank and card statements for anything you do not recognise.'});
+      ev.push({date:addMonths(today, 3), rrule:'FREQ=MONTHLY;INTERVAL=3', title:'3-monthly security check', desc:'Credit reports, haveibeenpwned.com check, delete apps and accounts you no longer use, refresh password database backups.'});
+      ev.push({date:addMonths(today, 12), rrule:'FREQ=YEARLY', title:'Yearly security check', desc:'Extend credit bans, update and test the recovery kit, review emergency access, send deletion letters, re-read the Latest section of the checklist.'});
+      download('security-review-reminders.ics', buildIcs(ev), 'text/calendar');
+    }
+  }
+
+  /* ---------- fillable PDF ---------- */
+  var pdfPanel = document.getElementById('pdfPanel');
+  document.getElementById('openPdf').onclick = function(){ pdfPanel.hidden = false; pdfPanel.scrollIntoView({behavior:'smooth', block:'nearest'}); };
+  document.getElementById('closePdf').onclick = function(){ pdfPanel.hidden = true; };
+  document.getElementById('makePdf').onclick = function(){
+    var status = document.getElementById('pdfStatus');
+    status.textContent = 'Creating PDF…';
+    var opts = {
+      scope: document.querySelector('input[name=pdfScope]:checked').value,
+      why: document.getElementById('pdfWhy').checked,
+      sites: document.getElementById('pdfSites').checked,
+      letter: document.getElementById('pdfLetter').checked
+    };
+    loadPdfLib().then(function(){ return buildPdf(opts); }).then(function(bytes){
+      download('data-security-checklist.pdf', bytes, 'application/pdf');
+      status.textContent = 'Done. Check your downloads.';
+    }).catch(function(err){
+      status.textContent = 'Sorry, the PDF could not be created (' + err.message + '). Try Print instead.';
+    });
+  };
+  function loadPdfLib(){
+    if (window.PDFLib) return Promise.resolve();
+    return new Promise(function(res, rej){
+      var s = document.createElement('script'); s.src = 'pdf-lib.min.js';
+      s.onload = function(){ res(); }; s.onerror = function(){ rej(new Error('pdf-lib.min.js not found')); };
+      document.head.appendChild(s);
+    });
+  }
+  function clean(s){
+    return String(s).replace(/[\u2190-\u21FF]/g, '->').replace(/\u00A0/g, ' ')
+      .replace(/[^\x20-\x7E\u00A1-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, '');
+  }
+  function htmlToBlocks(html){
+    var box = document.createElement('div'); box.innerHTML = html; var out = [];
+    function txt(n){ return n.textContent.replace(/\s+/g, ' ').trim(); }
+    function walk(node){
+      Array.prototype.forEach.call(node.children, function(c){
+        var tag = c.tagName;
+        if (tag === 'P' || tag === 'H3' || tag === 'H4') { if (txt(c)) out.push({k:'p', s:txt(c)}); }
+        else if (tag === 'UL' || tag === 'OL') { var i = 1; Array.prototype.forEach.call(c.children, function(li){ out.push({k:'li', s:(tag === 'OL' ? (i++) + '. ' : '\u2022 ') + txt(li)}); }); }
+        else if (tag === 'TABLE') { c.querySelectorAll('tr').forEach(function(tr){ out.push({k:'row', s:Array.prototype.map.call(tr.children, txt).join('  |  '), b:!!tr.querySelector('th')}); }); }
+        else if (tag === 'DIV') { if (!c.classList.contains('inline-tools')) walk(c); }
+        else if (txt(c)) out.push({k:'p', s:txt(c)});
+      });
+    }
+    walk(box);
+    return out;
+  }
+  function buildPdf(opts){
+    var L = window.PDFLib, rgb = L.rgb;
+    return L.PDFDocument.create().then(function(doc){
+      return Promise.all([doc.embedFont(L.StandardFonts.Helvetica), doc.embedFont(L.StandardFonts.HelveticaBold)]).then(function(fonts){
+        var F = fonts[0], B = fonts[1], form = doc.getForm();
+        var W = 595.28, H = 841.89, M = 48, page, y;
+        var grey = rgb(0.35, 0.38, 0.42), ink = rgb(0.1, 0.12, 0.14), accent = rgb(0.12, 0.37, 0.55);
+        function newPage(){ page = doc.addPage([W, H]); y = H - M; }
+        function wrap(text, font, size, maxW){
+          var words = clean(text).split(' '), lines = [], cur = '';
+          words.forEach(function(w){
+            var test = cur ? cur + ' ' + w : w;
+            if (font.widthOfTextAtSize(test, size) <= maxW) cur = test;
+            else { if (cur) lines.push(cur); cur = w; while (font.widthOfTextAtSize(cur, size) > maxW && cur.length > 1) { var k = cur.length - 1; while (k > 1 && font.widthOfTextAtSize(cur.slice(0, k), size) > maxW) k--; lines.push(cur.slice(0, k)); cur = cur.slice(k); } }
+          });
+          if (cur) lines.push(cur);
+          return lines;
+        }
+        function room(h){ if (y - h < M + 16) newPage(); }
+        function text(s, o){
+          o = o || {}; var font = o.font || F, size = o.size || 10, ind = o.indent || 0, lh = size * 1.35;
+          var lines = wrap(s, font, size, W - 2 * M - ind);
+          lines.forEach(function(ln){ room(lh); page.drawText(ln, {x:M + ind, y:y - size, size:size, font:font, color:o.color || ink}); y -= lh; });
+          y -= (o.gap == null ? 3 : o.gap);
+        }
+        var preset = getPreset();
+        newPage();
+        text('Personal Data Security Checklist', {font:B, size:20, color:accent, gap:4});
+        text((opts.scope === 'plan' ? 'My plan: ' + (PLAN_NAMES[preset] || 'custom') : 'All items') + '  \u2022  Version ' + VERSION + '  \u2022  Information current as of December 2026  \u2022  Created ' + new Date().toLocaleDateString('en-AU'), {size:9, color:grey, gap:6});
+        text('General information for people in Australia. It is not financial, legal or professional advice. Check official websites before acting. Tick the boxes in Adobe Reader, Edge, Chrome or Preview, then save.', {size:8.5, color:grey, gap:10});
+
+        var chosen = ITEMS.filter(function(it){ return opts.scope === 'all' || plan[it.id]; });
+        SECTIONS.forEach(function(s){
+          var list = planSorted(chosen.filter(function(it){ return it.s === s.id; }));
+          if (!list.length) return;
+          room(40); y -= 6;
+          text(s.title, {font:B, size:13.5, color:accent, gap:6});
+          list.forEach(function(it){
+            var tl = wrap(it.t, B, 10.5, W - 2 * M - 20);
+            room(tl.length * 14 + 14);
+            var cb = form.createCheckBox('done.' + it.id);
+            cb.addToPage(page, {x:M, y:y - 11, width:11, height:11, borderWidth:1, borderColor:rgb(0.3, 0.3, 0.3), backgroundColor:rgb(1, 1, 1)});
+            if (done[it.id]) cb.check();
+            text(it.t, {font:B, size:10.5, indent:20, gap:1});
+            text('Level ' + it.lvl + '  \u2022  ' + EFFORT_LABEL[it.e] + '  \u2022  Hassle: ' + (it.h || 'None'), {size:8.5, color:grey, indent:20, gap:3});
+            if (opts.why) {
+              if (it.why) text('Why: ' + htmlToBlocks('<p>' + it.why + '</p>').map(function(b){ return b.s; }).join(' '), {size:8.5, indent:20, color:ink, gap:2});
+              if (it.warn) text('Warning: ' + htmlToBlocks('<p>' + it.warn + '</p>').map(function(b){ return b.s; }).join(' '), {size:8.5, indent:20, font:B, color:rgb(0.6, 0.15, 0.15), gap:2});
+              if (it.how) htmlToBlocks(para(it.how)).forEach(function(b, i){
+                var s = b.s; if (i === 0 && !/^\s*</.test(it.how)) s = 'How: ' + s;
+                text(s, {size:8.5, indent:b.k === 'li' ? 28 : 20, font:b.b ? B : F, color:ink, gap:2});
+              });
+              if (it.limits) text('Limits: ' + htmlToBlocks('<p>' + it.limits + '</p>').map(function(b){ return b.s; }).join(' '), {size:8.5, indent:20, color:rgb(0.45, 0.32, 0), gap:2});
+            }
+            y -= 6;
+          });
+        });
+
+        if (opts.sites) {
+          newPage();
+          text('Official websites and phone numbers', {font:B, size:13.5, color:accent, gap:4});
+          text('Type these addresses yourself or use bookmarks; never follow search ads.', {size:8.5, color:grey, gap:8});
+          SITES.forEach(function(g){
+            room(30); text(g.group, {font:B, size:10.5, gap:3});
+            g.rows.forEach(function(r){ text(r[0] + ':  ' + r[2] + (r[3] ? '   (' + r[3] + ')' : ''), {size:9, indent:10, gap:1}); });
+            y -= 6;
+          });
+          room(60);
+          text('When a breach notice arrives', {font:B, size:10.5, gap:3});
+          htmlToBlocks(document.querySelector('#breach .body').innerHTML).forEach(function(b){ text(b.s, {size:9, indent:10, gap:1}); });
+        }
+        if (opts.letter) {
+          newPage();
+          text('Letter: access and deletion request', {font:B, size:13.5, color:accent, gap:8});
+          document.getElementById('letterText').textContent.split('\n').forEach(function(ln){ if (ln.trim()) text(ln, {size:10, gap:2}); else y -= 6; });
+        }
+        var pages = doc.getPages();
+        pages.forEach(function(p, i){ p.drawText('Page ' + (i + 1) + ' of ' + pages.length, {x:W - M - 60, y:24, size:8, font:F, color:grey}); });
+        return doc.save();
+      });
+    });
+  }
+
+  /* ---------- start ---------- */
+  document.querySelectorAll('.ver').forEach(function(el){ el.textContent = VERSION; });
+  renderSites();
+  renderAll();
+  setView(ui.view);
+  updateDetailsBtn();
+  if (location.hash) openTarget(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
