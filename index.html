@@ -48,6 +48,7 @@ button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .panel[hidden]{display:none}
 .panel label{display:block;margin:4px 0}
 details.section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;overflow:hidden}
+details.section[hidden]{display:none}
 details.section>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:12px}
 details.section>summary::-webkit-details-marker{display:none}
 details.section>summary::before{content:"\25B8";color:var(--muted);transition:transform .2s}
@@ -68,6 +69,8 @@ details.sec{margin:0 12px 12px;border-radius:10px;background:var(--bg)}
 details.sec>summary{padding:10px 14px}
 details.sec>summary h3{margin:0;font-size:1rem}
 details.sec ul.items{border:none;border-top:1px solid var(--line);border-radius:0;margin:0}
+.seclabel{letter-spacing:.03em}
+.num{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;margin-right:2px}
 .warnbox{border-left:4px solid var(--hard);background:var(--hard-soft);padding:8px 12px;border-radius:6px;margin:8px 0}
 .limitbox{border-left:4px solid var(--warn);background:var(--warn-soft);padding:8px 12px;border-radius:6px;margin:8px 0}
 .tag.warn{background:var(--hard-soft);color:var(--hard)}
@@ -125,6 +128,7 @@ footer{margin-top:32px;color:var(--muted);font-size:.9rem}
   li.item .row{gap:8px}
   .meta{gap:4px 6px}
   .tag{padding:1px 6px}
+  details.section>summary .count,details.grp>summary .count{white-space:normal;text-align:right;max-width:45%}
 }
 @media print{
   body{background:#fff;color:#000;font-size:10.5pt}
@@ -147,17 +151,17 @@ footer{margin-top:32px;color:var(--muted);font-size:.9rem}
   <h1>Personal Data Security Checklist</h1>
   <p class="lede">Practical steps for people in Australia to limit the damage from data breaches, scams and identity theft. Choose the steps that suit you, tick them off as you go, and print or download a fillable PDF.</p>
   <div class="note disclaimer"><strong>Disclaimer:</strong> General information for people in Australia. It is not financial, legal or professional advice. Check the official websites listed here before acting.</div>
-  <div class="note info"><strong>Version <span class="ver"></span> · Information current as of December 2026.</strong> Reviewed once a year. Details that change quickly (bank features, prices, recent breaches, law changes) are in <a href="#latest">Latest (December 2026)</a> or marked <span class="dated">Dated</span>. Your plan and ticks are saved only in this browser on this device; nothing is sent anywhere.</div>
+  <div class="note info"><strong>Version <span class="ver"></span> · Information current as of Dec 2026.</strong> Reviewed once a year. Details that change quickly (bank features, prices, recent breaches, law changes) are in <a href="#latest">Latest (Dec 2026)</a> or marked <span class="dated">Dated</span>. Your plan and ticks are saved only in this browser on this device; nothing is sent anywhere.</div>
 </header>
 
 <div class="toolbar noprint" role="region" aria-label="Page controls">
   <div class="progress" aria-live="polite"><div class="bar"><span id="bar"></span></div><small id="progressText"></small></div>
   <label class="planpick">Plan:
     <select id="planSel" aria-label="Plan">
+      <option value="q">Quick wins</option>
       <option value="1">Level 1</option>
       <option value="2">Levels 1 and 2</option>
       <option value="3">All levels</option>
-      <option value="custom" disabled>Custom</option>
       <option value="edit">Customise items…</option>
     </select>
   </label>
@@ -168,6 +172,7 @@ footer{margin-top:32px;color:var(--muted);font-size:.9rem}
   <select id="order" aria-label="Order of items">
     <option value="rec">Recommended order</option>
     <option value="easy">Easiest first</option>
+    <option value="quick">Quickest first</option>
   </select>
   <button type="button" id="expandAll" title="Open every topic folder">Expand all</button>
   <button type="button" id="collapseAll" title="Close every topic folder">Collapse all</button>
@@ -187,11 +192,11 @@ footer{margin-top:32px;color:var(--muted);font-size:.9rem}
   <div class="inline-tools"><button type="button" class="primary" id="makePdf">Create PDF</button> <button type="button" id="closePdf">Cancel</button> <span class="status" id="pdfStatus" aria-live="polite"></span></div>
 </div>
 
-<!-- ============ PLANNER (Customise items) ============ -->
-<details class="section" id="plannerSec">
+<!-- ============ PLANNER (Customise items): hidden until "Customise items…" is chosen ============ -->
+<details class="section" id="plannerSec" hidden>
 <summary><h2>Customise your plan</h2><span class="count" id="planCount"></span></summary>
 <div class="body">
-<p>Tick or untick items to build your own plan. To start again from a level, use <strong>Plan</strong> in the toolbar. Level 1 covers the biggest risks in about an hour and barely changes everyday life; Levels 2 and 3 add protection for more setup and some convenience.</p>
+<p>Tick or untick items to build your own plan. To start again from Quick wins or a level, use <strong>Plan</strong> in the toolbar. Quick wins are the fastest high-value steps; Level 1 covers the biggest risks and barely changes everyday life; Levels 2 and 3 add protection for more setup and some convenience. Times are rough estimates of the one-off setup.</p>
 <div class="quick">
   <button type="button" id="clearPlan">Untick all</button>
   <span class="quickstate" id="quickState" aria-live="polite"></span>
@@ -263,7 +268,7 @@ Regards,
 
 <!-- ============ LATEST (review yearly) ============ -->
 <details class="section" id="latest">
-<summary><h2>Latest (December 2026)</h2><span class="count"><span class="dated">Review yearly</span></span></summary>
+<summary><h2>Latest (Dec 2026)</h2><span class="count"><span class="dated">Review yearly</span></span></summary>
 <div class="body">
 <p>Everything on this page that changes quickly is here or marked <span class="dated">Dated</span>. Check it against the providers' own sites before relying on it.</p>
 
@@ -282,12 +287,12 @@ Regards,
 </table></div>
 <p>To test your own bank: note the CVC shown in the app today and check again tomorrow.</p>
 
-<h3 id="latest-virtual">Single-use virtual card providers</h3>
+<h3 id="latest-virtual">Virtual card providers (single-use and multi-use)</h3>
 <div class="tablewrap"><table>
 <tr><th>Provider</th><th>What it offers</th></tr>
 <tr><td>Revolut</td><td>Disposable virtual card; details change after every payment</td></tr>
 <tr><td>Wise</td><td>Virtual cards you can use and delete</td></tr>
-<tr><td>Bankwest</td><td>Single-use card that expires after one purchase or 24 hours; multi-use cards with an end date</td></tr>
+<tr><td>Bankwest</td><td>Single-use card that expires after one purchase or 24 hours; multi-use cards with your own spending limit and end date, both changeable in the app (good for subscriptions)</td></tr>
 </table></div>
 <p>Single-use numbers from CommBank and ANZ are for business and corporate accounts only.</p>
 
@@ -300,7 +305,7 @@ Regards,
 <tr><td>Gmail "+" trick</td><td>Free</td><td>Unlimited</td><td>You want something instant; weakest option</td></tr>
 </table></div>
 
-<h3 id="latest-breaches">Recent Australian breaches (November–December 2026)</h3>
+<h3 id="latest-breaches">Recent Australian breaches (Nov–Dec 2026)</h3>
 <div class="tablewrap"><table>
 <tr><th>Company</th><th>Data exposed</th><th>What to do if you're a customer</th></tr>
 <tr><td>Woolworths (Everyday Rewards)</td><td>About 14 million records: names, dates of birth, addresses, emails, phones, rewards numbers</td><td>Ban your credit report; expect scam messages quoting your details</td></tr>
@@ -317,7 +322,7 @@ Regards,
 <h3 id="latest-law">Privacy law</h3>
 <ul>
 <li>A right to sue for serious invasions of privacy has applied since 10 June 2025.</li>
-<li>A second, larger set of Privacy Act reforms was released as a draft bill in August 2026. Proposals include a 72-hour deadline for companies to notify the regulator of a breach and a direct right for individuals to take companies to court. As of December 2026 it is not yet law.</li>
+<li>A second, larger set of Privacy Act reforms was released as a draft bill in Aug 2026. Proposals include a 72-hour deadline for companies to notify the regulator of a breach and a direct right for individuals to take companies to court. As of Dec 2026 it is not yet law.</li>
 </ul>
 
 <h3 id="latest-bureaus">Credit bureaus</h3>
@@ -371,6 +376,9 @@ Regards,
 <li><a href="https://helphub.ing.com.au/how-to/digital-card-details/">ING: digital card details</a></li>
 <li><a href="https://www.itnews.com.au/news/australias-major-banks-look-to-dynamic-cvv-to-combat-payment-fraud-582304">iTnews: banks and dynamic CVV</a></li>
 <li><a href="https://www.bankwest.com.au/virtual-cards">Bankwest: virtual cards</a></li>
+<li><a href="https://www.bankwest.com.au/media/bankwest-launches-24-hour-pay-and-vanish-virtual-card">Bankwest: single-use and multi-use cards with spend and time limits</a></li>
+<li><a href="https://www.commbank.com.au/digital-banking/lock-your-debit-card.html">CommBank: locks and blocks, and what they don't stop</a></li>
+<li><a href="https://support.microsoft.com/microsoft-edge/changes-to-wallet-in-microsoft-edge-bc52418a-4d35-444e-845c-e09df6033b81">Microsoft: where Edge keeps saved payment cards</a></li>
 <li><a href="https://www.revolut.com/en-AU/cards/virtual-card/">Revolut: virtual cards</a></li>
 <li><a href="https://www.wmtips.com/technologies/payments/country/au/">wmtips: online payment services on Australian websites (estimate)</a></li>
 </ul>
@@ -383,6 +391,14 @@ Regards,
 <li><a href="https://simplelogin.io/pricing/">SimpleLogin: pricing</a></li>
 <li><a href="https://support.apple.com/en-au/102548">Apple: Hide My Email</a></li>
 </ul>
+<h3>Wills and estates</h3>
+<ul>
+<li><a href="https://www.nsw.gov.au/departments-and-agencies/trustee-guardian/news-stories/what-happens-when-someone-dies-without-a-will">NSW Trustee and Guardian: what happens when someone dies without a will</a></li>
+<li><a href="https://www.pt.qld.gov.au/about-us/spotlight-on-qpt/news-and-media/news-stories/no-will-dont-leave-your-family-to-pay-the-bill">Queensland Public Trustee: the costs of dying without a will (free simple wills)</a></li>
+<li><a href="https://www.legalaid.nsw.gov.au/ways-to-get-help/publications-and-resources/speaking-for-myself/speaking-for-myself-making-a-will">Legal Aid NSW: making a will (free for full age pensioners)</a></li>
+<li><a href="https://www.canstar.com.au/life-insurance/will-cost/">Canstar: how much a will costs</a></li>
+<li><a href="https://finder.com.au/steps-to-write-a-will">Finder: lawyer and public trustee will costs</a></li>
+</ul>
 <h3>Recent breaches</h3>
 <ul>
 <li><a href="https://www.smartcompany.com.au/information-technology/biggest-australian-business-data-breaches-of-2026/">SmartCompany: biggest Australian data breaches of 2026</a></li>
@@ -393,7 +409,7 @@ Regards,
 </details>
 
 <footer>
-<p>Version <span class="ver"></span> · Information current as of December 2026. General information only, not financial, legal or professional advice.</p>
+<p>Version <span class="ver"></span> · Information current as of Dec 2026. General information only, not financial, legal or professional advice.</p>
 <p>Free to use, share and adapt: the text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 (CC BY 4.0)</a>, so credit "Personal Data Security Checklist (Australia)" and link back to this page. The page's code is under the MIT licence.</p>
 </footer>
 </div>
@@ -401,52 +417,61 @@ Regards,
 <script>
 /* Version shown on the page and in the PDF. Bump it with every published change
    (3.1 -> 3.2 for small changes, 3.x -> 4.0 for big ones) and add a CHANGELOG entry. */
-var VERSION = "3.3";
+var VERSION = "3.9";
 
 /* =====================================================================
    CONTENT. Edit here. Each item appears exactly once.
+   Topic and item numbers (1, 1.1, 1.2 ...) are worked out from the order
+   of SECTIONS and ITEMS, so adding an item renumbers those after it.
    id     : unique, never change once published (it stores ticks)
    s      : section id (see SECTIONS)
    lvl    : 1, 2 or 3
    e      : effort: easy | medium | hard
    h      : hassle once set up (short)
+   m      : rough one-off setup time in minutes (0 = a habit, no setup)
    t      : the action
    why    : why it matters (plain text or HTML)
    how    : how to do it (optional, plain text or HTML)
    warn   : optional warning (scams, traps), shown in a red box
    limits : optional limits or constraints, shown in an amber box
    tool   : optional extra tool (calendar buttons): "banIcs" | "reportIcs" | "reviewIcs" | "backupIcs"
+   Section fields: id, label (short capitals), title, intro.
    ===================================================================== */
 var SECTIONS = [
- {id:"cards", title:"Make stolen card and bank details useless",
-  intro:"<p>The aim is that any card number a shop holds is either useless to a thief or attached to very little money.</p>"},
- {id:"pay", title:"How to pay online",
-  intro:"<p>Use the first option the checkout offers, working down this list:</p><ol><li><strong>Apple Pay, Google Pay or Click to Pay</strong>: the shop gets a token, not your card number.</li><li><strong>A single-use virtual card</strong> for unfamiliar shops or sites that only take typed card details.</li><li><strong>Your dynamic-CVC digital card</strong> or low-balance card for everything else.</li><li><strong>A separate multi-use virtual card for each subscription.</strong></li></ol><p>PayPal is an alternative when none of these appear: the shop never sees your card, but PayPal holds it.</p>"},
- {id:"credit", title:"Stop criminals opening things in your name",
+ {id:"cards", label:"BANK ACCOUNTS", title:"Make stolen card and bank details useless",
+  intro:"<p>The aim is that any card number a shop holds is either useless to a thief or attached to very little money.</p><p><strong>Where to find the settings:</strong> alerts, card locks and blocks are all in the same place. Log in to your bank's app on your phone, or to internet banking on the bank's website. Look for <strong>Settings</strong>, or the <strong>Cards</strong> area (some banks call it Cards and accounts), then choose the card. Menu names differ from bank to bank; if you can't find something, search the bank's help pages for \"card controls\" or ask in a branch.</p>"},
+ {id:"pay", label:"ONLINE CREDIT/DEBIT PAYMENTS", title:"How to pay online",
+  intro:"<p>Use the first option the checkout offers, working down this list:</p><ol><li><strong>Apple Pay, Google Pay or Click to Pay</strong>: the shop gets a token, not your card number. <span class='dated'>Often not offered</span> Many online shops don't have these buttons yet, and they depend on your device and browser; <a href='#' data-goto='pay-wallet'>see current limits</a>.</li><li><strong>A single-use virtual card</strong> for unfamiliar shops or sites that only take typed card details.</li><li><strong>Your dynamic-CVC digital card</strong>, or your low-balance card.</li><li><strong>Your ordinary card with a fixed number and CVC</strong>, if you haven't set up any of the above. Safest is a low-balance debit card or a credit card paid off in full each month. Untick \"save card for next time\" and keep transaction alerts on.</li></ol><p><strong>Subscriptions:</strong> keep them off your main card. The easiest way is to put them all on your separate low-balance card; a multi-use virtual card with a spending limit and end date is stronger. See <a href='#' data-goto='pay-subs'>the subscriptions item</a>.</p><p>PayPal is another choice when options 1 to 3 don't appear: the shop never sees your card, but PayPal holds it.</p>"},
+ {id:"credit", label:"CREDIT LOCK", title:"Stop criminals opening things in your name",
   intro:"<p>A credit ban is the single most effective step after a breach. The privacy regulator (OAIC) lists three consumer credit reporting bodies: Equifax, Experian and TaleFin (illion is now part of Experian). One ban request can be passed on to the other two.</p>"},
- {id:"accounts", title:"Lock down your accounts",
+ {id:"accounts", label:"ACCOUNT PASSWORDS", title:"Lock down your accounts",
   intro:"<p>Most account takeovers come from reused passwords and phishing. Unique passwords and app-based sign-in stop both.</p>"},
- {id:"email", title:"Email setup",
-  intro:"<p>Use separate mailboxes, each with one job. The master-key address can reset everything else, so nobody but you ever sees it.</p><div class='tablewrap'><table><tr><th>Mailbox</th><th>Used for</th><th>Who knows it</th></tr><tr><td>Master key</td><td>Banks, myGov/ATO, telco, Apple/Google/Microsoft account, password manager</td><td>Nobody; never given to a shop</td></tr><tr><td>Bills</td><td>Utilities, insurance, rates, subscriptions</td><td>Bill providers only</td></tr><tr><td>Personal</td><td>Friends, family, personal admin</td><td>People you know</td></tr><tr><td>Shopping</td><td>Online orders, through one alias per shop</td><td>Shops, through aliases</td></tr><tr><td>Junk</td><td>Newsletters, one-off signups, Wi-Fi logins</td><td>Anyone</td></tr></table></div><p><strong>Recovery runs upwards only:</strong> junk, shopping, bills and personal may list the master key as their recovery email, never the other way round.</p>"},
- {id:"aliases", title:"Email aliases",
+ {id:"email", label:"EMAIL ACCOUNTS", title:"Email setup",
+  intro:"<p>Use separate mailboxes, each with one job. The master-key address can reset everything else, so nobody but you ever sees it. <strong>Three mailboxes are enough for most people;</strong> add the two optional ones only if you want more separation.</p><div class='tablewrap'><table><tr><th>Mailbox</th><th>Used for</th><th>Who knows it</th></tr><tr><td>Master key</td><td>Banks, myGov/ATO, telco, Apple/Google/Microsoft account, password manager</td><td>Nobody; never given to a shop</td></tr><tr><td>Personal</td><td>Friends, family, personal admin, and bills (utilities, insurance, rates) unless you add a bills mailbox</td><td>People you know and your bill providers</td></tr><tr><td>Shopping</td><td>Online orders (through one alias per shop if you use aliases), plus newsletters and one-off signups unless you add a junk mailbox</td><td>Shops and anyone</td></tr><tr><td>Bills (optional)</td><td>Utilities, insurance, rates, subscriptions</td><td>Bill providers only</td></tr><tr><td>Junk (optional)</td><td>Newsletters, one-off signups, Wi-Fi logins</td><td>Anyone</td></tr></table></div><p>If you only do one thing here, keep your existing address as Personal and create the master key. A bills mailbox makes fake-bill emails easier to spot; a junk mailbox keeps spam out of your shopping inbox.</p><p><strong>Recovery runs upwards only:</strong> every other mailbox may list the master key as its recovery email, never the other way round.</p>"},
+ {id:"aliases", label:"EMAIL ALIASES", title:"Give each shop its own address",
   intro:"<p>An alias is a made-up forwarding address. You give a shop the alias, mail sent to it lands in your shopping inbox, and the shop never learns your real address. If the alias gets spam or appears in a breach, you switch it off and nothing else is affected. Services and prices are in <a href='#latest-alias'>Latest</a>.</p>"},
- {id:"companies", title:"Make companies hold less of your data",
+ {id:"companies", label:"YOUR DATA", title:"Make companies hold less of your data",
   intro:"<p>Under the Privacy Act you can ask what an organisation holds about you, and it must destroy or de-identify personal information it no longer needs, unless a law requires it to keep it (banks, for example, keep records for about 7 years).</p>"},
- {id:"scams", title:"AI scams, devices and home",
+ {id:"scams", label:"SCAMS AND DEVICES", title:"AI scams, devices and home",
   intro:"<p>Breached details are mostly used to make scam calls and messages sound real.</p>"},
- {id:"backups", title:"Backups and recovery kit",
+ {id:"backups", label:"BACKUPS", title:"Recovery kit and password backups",
   intro:"<p>Some things can be backed up as a file; others can't, so the backup is a second way in plus a printed recovery kit. Losing your phone should be an inconvenience, not a lockout.</p>"},
- {id:"phone", title:"If your phone is lost or stolen",
-  intro:"<p>Set these up before anything happens. If your phone does go missing, within the first hour: lock or erase it from another device with Find My or Find Hub; call your telco to suspend the SIM and block the handset; lock your cards; change your main email password and sign out other sessions; report it to police.</p>"},
- {id:"legacy", title:"If something happens to you",
+ {id:"phone", label:"PHONES", title:"Protect your phone and mobile number",
+  intro:"<p>Your phone opens your email and banking, and your mobile number receives the sign-in codes for many accounts, so protect both the handset and the number. Set these up before anything happens.</p><p><strong>If your phone is lost or stolen</strong>, within the first hour: lock or erase it from another device with Find My or Find Hub; call your telco to suspend the SIM and block the handset; lock your cards; change your main email password and sign out other sessions; report it to police.</p>"},
+ {id:"legacy", label:"IF SOMETHING HAPPENS TO YOU", title:"Let someone you trust reach your accounts",
   intro:"<p>This works alongside a will and powers of attorney: they cover legal authority, while these steps make sure someone you trust can actually reach and close your accounts.</p>"},
- {id:"prepare", title:"Preparedness",
+ {id:"prepare", label:"PREPAREDNESS", title:"Be ready for outages (internet, banking, EFTPOS at shops)",
   intro:"<p>Keep enough cash and a second way to pay to get through 1–2 weeks if cards, phones or a bank stop working. Network outages and bank lockdowns after cyberattacks have happened in Australia before.</p>"},
- {id:"review", title:"Review schedule",
+ {id:"review", label:"REVIEW", title:"Keep it up to date",
   intro:"<div class='tablewrap'><table><tr><th>How often</th><th>Check</th></tr><tr><td>Every month</td><td>Scan statements for anything you don't recognise</td></tr><tr><td>Every 3 months</td><td>Credit reports (or every 6–12 months, your choice); haveibeenpwned.com; delete unused apps and accounts; refresh password database backups (or every 6–12 months)</td></tr><tr><td>Every year</td><td>Extend credit bans; update and test the recovery kit; review emergency access; re-read Latest on this page</td></tr></table></div>"}
 ];
 
-var LICENCE_TABLE = "<p><span class='dated'>Dated December 2026</span> Fees change; check your state's site.</p><div class='tablewrap'><table>"+
+/* "Quick wins" plan (first choice in the Plan menu, and the plan a new visitor starts on):
+   quick, high-value Level 1 items. The plan view groups them by topic. */
+var QUICK = ["cards-alerts", "cards-lock", "cards-block", "cards-save", "cards-payee", "cards-dcvc",
+ "sc-update", "ph-pass", "ph-find", "ph-sim", "pr-card", "pr-cash"];
+
+var LICENCE_TABLE = "<p><span class='dated'>Dated Dec 2026</span> Fees change; check your state's site.</p><div class='tablewrap'><table>"+
  "<tr><th>State</th><th>Replacement fee</th><th>How</th><th>Phone</th></tr>"+
  "<tr><td>NSW</td><td>$33 (pension concession may be free)</td><td>Online with MyServiceNSW or at a Service NSW centre; choose \"stolen\" as the reason</td><td>13 77 88</td></tr>"+
  "<tr><td>VIC</td><td>$26.40</td><td>Online with myVicRoads or by phone</td><td>13 11 71</td></tr>"+
@@ -460,310 +485,328 @@ var LICENCE_TABLE = "<p><span class='dated'>Dated December 2026</span> Fees chan
 
 var ITEMS = [
  /* ---------- cards ---------- */
- {id:"cards-alerts", s:"cards", lvl:1, e:"easy", h:"None",
+ {id:"cards-alerts", s:"cards", lvl:1, e:"easy", h:"None", m:5,
   t:"Turn on a push alert for every card transaction",
   why:"You see fraud within seconds instead of at statement time. Thieves often test a stolen card with a tiny charge first; an alert lets you cancel the card before the big one.",
-  how:"In your banking app, open notifications or alerts and turn on alerts for all card transactions, with the threshold at $0 or $1."},
- {id:"cards-lock", s:"cards", lvl:1, e:"easy", h:"None",
+  how:"Log in to your banking app (or internet banking on the bank's website). Open <strong>Settings</strong> and look for <strong>Notifications</strong> or <strong>Alerts</strong>; some banks put them on the card itself in the <strong>Cards</strong> area. Turn on alerts for all card transactions, and if it asks for an amount, set it to $0 or $1 so every purchase triggers one. Also allow notifications for the banking app in your phone's settings, or the alerts won't appear."},
+ {id:"cards-lock", s:"cards", lvl:1, e:"easy", h:"None", m:2,
   t:"Lock cards you rarely use",
-  why:"A locked card can't be charged even if its details leak. Unlocking takes seconds in the app when you need it."},
- {id:"cards-save", s:"cards", lvl:1, e:"easy", h:"None",
+  why:"A locked card can't be charged even if its details leak. Unlocking takes seconds in the app when you need it.",
+  how:"In your banking app, open the <strong>Cards</strong> area (or Settings, then Cards) and choose the card. Look for <strong>Lock</strong>, <strong>Freeze</strong> or <strong>Temporarily lock</strong>. In the CommBank app, for example, it's Cards on the home screen, swipe to the card, tap it, then Lock temporarily. Unlock it the same way just before you use the card."},
+ {id:"cards-block", s:"cards", lvl:1, e:"easy", h:"Low", m:10,
+  t:"Block overseas, online or gambling transactions you don't use, and set low daily limits",
+  why:"Most card fraud happens online or overseas. Blocking categories you never use closes those doors, and low limits cap the damage. You're already on the card's settings screen from the lock step, so it takes a few more taps.",
+  how:"On the same card screen, look for <strong>Card controls</strong>, <strong>Card settings</strong> or <strong>Lock, block, limit</strong>. Switch off what you never use (overseas, online or gambling payments), and set a daily or per-purchase limit a little above your normal spending. Any of these can be switched back on in seconds, for example before a trip.",
+  limits:"Not every bank offers every block. At some banks the locks don't stop payments you set up to repeat (direct debits and subscriptions), Apple Pay or Google Pay, or some shops that already store your card, so treat them as an extra layer on top of alerts, not a replacement."},
+ {id:"cards-save", s:"cards", lvl:1, e:"easy", h:"None", m:0,
   t:"Untick \"save card for next time\" at checkout",
-  why:"A shop can't leak a card number it never stored."},
- {id:"cards-payee", s:"cards", lvl:1, e:"easy", h:"None",
+  why:"A shop can't leak a card number it never stored.",
+  how:"<p><strong>How:</strong> at every checkout, look for a ticked box such as \"save card for next time\" or \"remember this card\" and untick it before you pay. Say no when your browser offers to save the card.</p><p>This stops new copies. Cards already saved in your browser or on shopping sites stay there until you remove them, which takes longer: see <a href='#' data-goto='cards-cleanup'>Remove cards already saved in your browser and on shopping sites</a>.</p>"},
+ {id:"cards-payee", s:"cards", lvl:1, e:"easy", h:"None", m:0,
   t:"Check payee-name warnings before any bank transfer",
   why:"Banks now check whether the account name you enter matches the BSB and account number, and warn you when it doesn't.",
   warn:"Fake-invoice scams send real-looking bills or \"our bank details have changed\" emails with the criminal's account. Treat a mismatch warning as a reason to stop and phone the business on a number you already have."},
- {id:"cards-dcvc", s:"cards", lvl:1, e:"easy", h:"None",
+ {id:"cards-dcvc", s:"cards", lvl:1, e:"easy", h:"None", m:5,
   t:"Shop online with your bank's digital card that has a changing (dynamic) CVC",
   why:"Breached shop databases and card-skimming code capture the card number and CVC together. If the CVC changes every few hours, the stolen copy soon stops working. Keep the printed card's code off websites.",
-  how:"Open the card in your banking app and use the digital card details shown there. Which banks and providers offer it: <a href='#latest-cvc'>Latest</a>.",
+  how:"<p><strong>How:</strong> open the card in your banking app and use the digital card details shown there. Which banks and providers offer it: <a href='#latest-cvc'>Latest</a>.</p><p><strong>If your bank doesn't offer one:</strong> skip this item for now. You can get one later by opening your separate low-balance account at a bank that does (see <a href='#' data-goto='cards-lowbal'>Use a separate low-balance account and card</a>); that's a separate, longer step. Until then, use the other options in How to pay online.</p>",
   limits:"Only some banks offer it, and you need to open the app to read the current code each time you shop."},
- {id:"cards-block", s:"cards", lvl:2, e:"easy", h:"Low",
-  t:"Block overseas, online or gambling transactions you don't use, and set low daily limits",
-  why:"Most card fraud happens online or overseas. Blocking categories you never use closes those doors, and low limits cap the damage.",
-  how:"Banking app, card settings or card controls."},
- {id:"cards-lowbal", s:"cards", lvl:2, e:"medium", h:"Topping it up",
+ {id:"cards-cleanup", s:"cards", lvl:2, e:"medium", h:"None", m:45,
+  t:"Remove cards already saved in your browser and on shopping sites",
+  why:"Every saved copy is one more place your card can leak from: a breached shop, or password-stealing malware that also reads cards saved in the browser. Fewer copies, fewer leaks.",
+  how:"<p><strong>Browsers</strong> (on each computer and phone you shop on). The quickest way is to open the browser's Settings and type \"payment\" into its search box. Otherwise:</p><ul><li>Chrome: Settings, Autofill and passwords, Payment methods. Remove each card.</li><li>Edge: Settings, Passwords and autofill, Payment methods (in older versions: Settings, Profiles, Payment info). Remove each saved card.</li><li>Safari on a Mac: Safari menu, Settings, AutoFill, Credit cards, Edit.</li><li>iPhone or iPad: open Settings and search for \"saved credit cards\".</li></ul><p>To stop the browser saving cards again, turn off its \"save and fill payment\" option on the same page.</p><p><strong>Shopping sites and apps:</strong> sign in to each one you've bought from (marketplaces, food delivery, ride-share, streaming, airlines, PayPal) and delete saved cards under Payment methods or Wallet. Keep a card only where you buy often, and use Apple Pay, Google Pay or PayPal there if offered.</p><p>If there are too many to track down, replacing the card wipes out every saved copy at once; see <a href='#' data-goto='cards-replace'>Replace any card with a charge you don't recognise</a>.</p>"},
+ {id:"cards-lowbal", s:"cards", lvl:2, e:"medium", h:"Topping it up", m:45,
   t:"Use a separate low-balance account and card for online spending",
   why:"If the card leaks, a thief can only take the small balance, not your savings or bill money. With debit card fraud it's your own money that's missing while the bank investigates.",
-  how:"Open a second transaction account, at another bank or a digital bank. Move money in only when you're about to buy something."},
- {id:"cards-credit", s:"cards", lvl:2, e:"easy", h:"Low",
+  how:"<p><strong>How:</strong> open a second everyday (transaction) account with its own debit card, at your own bank or another one. Most banks let you do this online or in their app with your driver licence or passport. If you can, choose a bank whose digital card has a changing CVC or that offers virtual cards (see <a href='#latest-cvc'>Latest</a>), so this one step covers both.</p><p>Keep the balance low and move money in only when you're about to buy something. Use this card for online shopping and, if you like, subscriptions.</p>"},
+ {id:"cards-credit", s:"cards", lvl:2, e:"easy", h:"Low", m:15,
   t:"Or: use a credit card paid off in full each month for online shopping",
   why:"With fraud on a credit card, it's the bank's money that's missing while the dispute is investigated, not yours.",
   how:"Set up automatic full-balance repayment so you never pay interest.",
-  limits:"Only worth it if you pay the full balance every month; otherwise interest outweighs the benefit."},
- {id:"cards-replace", s:"cards", lvl:2, e:"easy", h:"Updating direct debits",
+  limits:"Only worth it if you pay the full balance every month; otherwise interest outweighs the benefit. Many people choose not to have a credit card because it makes it easy to spend more than the monthly budget and carry a balance from month to month. If that sounds like you, don't get one for this: the separate low-balance account and debit card protects you perfectly well."},
+ {id:"cards-replace", s:"cards", lvl:2, e:"easy", h:"Updating direct debits", m:20,
   t:"Replace any card with a charge you don't recognise, and cards saved on many websites over the years",
   why:"Replacing a card wipes out every old saved copy at once. Do it straight away for a card with any unrecognised charge, even a tiny one. Cards only ever tapped in shops or used through Apple Pay or Google Pay are low risk.",
   how:"Replacement is free in your banking app. Then update direct debits and subscriptions with the new card.",
   warn:"Scammers call claiming your card is compromised and ask you to read out card details or codes, or move money to a \"safe account\". Your bank will never ask; hang up and call the number on your card."},
- {id:"cards-bills", s:"cards", lvl:3, e:"medium", h:"Low",
+ {id:"cards-bills", s:"cards", lvl:3, e:"medium", h:"Low", m:30,
   t:"Keep bills on a different card or account from shopping",
-  why:"If your shopping card leaks you can cancel it immediately without breaking direct debits for electricity, insurance or rates."},
+  why:"If your shopping card leaks you can cancel it immediately without breaking direct debits for electricity, insurance or rates.",
+  how:"Open a separate account (and card, if any bills are charged to a card) just for bills. An extra account at your own bank under the same login is enough. Moving the bills themselves takes longer; see the next item."},
+ {id:"cards-billmove", s:"cards", lvl:3, e:"medium", h:"None", m:120,
+  t:"List every bill and how it's paid, then move each one to the bills account",
+  why:"Bills are paid in different ways (taken from your account by direct debit, charged to a card, or paid by you when the bill arrives), so it's easy to miss one and end up with a late fee or a failed payment. A list makes the move safe and shows you who holds your bank details.",
+  how:"<p><strong>1. Find them.</strong> Go back through 12 months of bank and card statements and your email. Think of electricity, gas, water, council rates, phone and internet, insurance (home, contents, car, health, life), car registration, streaming and other subscriptions, memberships and loans. Yearly bills such as rego, insurance and rates are the easiest to miss.</p><p><strong>2. Write down how each is paid</strong>, in a table like this:</p><div class='tablewrap'><table><tr><th>Bill</th><th>How often</th><th>How it's paid now</th><th>Moved</th></tr><tr><td>Electricity (example)</td><td>Every 3 months</td><td>Direct debit from everyday account</td><td>Yes</td></tr><tr><td>Car insurance (example)</td><td>Yearly</td><td>Card, paid when the bill arrives</td><td></td></tr></table></div><p><strong>3. Move them one at a time.</strong> Direct debit from an account: give the provider the new BSB and account number in its app, website or by phone. Charged to a card: change the saved card in the provider's account. Paid when it arrives: pay it from the new account next time (BPAY or bank transfer). Mark each as moved once its first payment has come out of the new account.</p><p><strong>4. Keep the old account open</strong>, with a little money in it, until every bill has been paid from the new account at least once. For yearly bills that can take a year.</p>"},
 
  /* ---------- pay ---------- */
- {id:"pay-wallet", s:"pay", lvl:1, e:"easy", h:"None",
+ {id:"pay-wallet", s:"pay", lvl:1, e:"easy", h:"None", m:10,
   t:"Add your cards to Apple Pay or Google Pay and use them wherever the button appears",
   why:"The shop receives a stand-in number (a token) tied to your phone, and each payment needs a one-time code only your unlocked phone can make. A breached shop leaks a token that's close to useless.",
-  limits:"<span class='dated'>Dated 2026</span> Many online shops don't offer it. One 2026 estimate found Apple Pay on about half of Australian websites that show a payment option, and Google Pay on fewer than one in ten. The Apple Pay button usually appears only in Safari or apps on Apple devices, and Google Pay mostly in Chrome or on Android. When there's no button, use the next option in How to pay online."},
- {id:"pay-single", s:"pay", lvl:2, e:"medium", h:"A few extra taps",
+  limits:"<span class='dated'>Dated Dec 2026</span> Many online shops don't offer it. One 2026 estimate found Apple Pay on about half of Australian websites that show a payment option, and Google Pay on fewer than one in ten. The Apple Pay button usually appears only in Safari or apps on Apple devices, and Google Pay mostly in Chrome or on Android. When there's no button, use the next option in the list at the top of this topic."},
+ {id:"pay-single", s:"pay", lvl:2, e:"medium", h:"A few extra taps", m:15,
   t:"Use single-use virtual cards for unfamiliar shops",
   why:"The number dies after one purchase, so a shady or breached shop has nothing it can reuse.",
   how:"Providers are in <a href='#latest-virtual'>Latest</a>.",
   limits:"Not suitable for subscriptions, or hotel and car-rental holds, and refunds can take extra steps. Some providers cap how many you can create each day."},
- {id:"pay-subs", s:"pay", lvl:3, e:"medium", h:"Medium",
-  t:"Give each subscription its own multi-use virtual card",
-  why:"You can cancel or cap one subscription without touching your main card, and a leak at one service affects only its card."},
+ {id:"pay-subs", s:"pay", lvl:2, e:"easy", h:"Low", m:30,
+  t:"Move subscriptions off your main card: onto your low-balance card or a virtual card with a limit and end date",
+  why:"A leak at one subscription service, or a price rise you didn't notice, can't touch your main account. You can stop or cap subscriptions without replacing your everyday card.",
+  how:"<p><strong>Three ways, from easiest to strongest:</strong></p><ol><li><strong>Your low-balance card</strong> (easiest; see <a href='#' data-goto='cards-lowbal'>Use a separate low-balance account and card</a>): move every subscription to it and keep just enough in the account to cover them.</li><li><strong>One multi-use virtual card for all your subscriptions</strong>, with a monthly spending limit a little above their total. Some providers let you set an end date, for example 3, 6 or 12 months away, after which the card details stop working. Put a reminder in your calendar a week before, make a new card and update each subscription.</li><li><strong>One virtual card for each subscription</strong> (strongest, most work): a leak or unwanted charge affects only that service, and deleting the card stops its payments.</li></ol><p>Which providers offer multi-use virtual cards with limits and end dates: <a href='#latest-virtual'>Latest</a>.</p>",
+  limits:"Virtual cards only work for bills charged to a card, not direct debits from your BSB and account number. When a virtual card ends or is deleted, any subscription still using it will fail, so update them first."},
 
  /* ---------- credit ---------- */
- {id:"cr-ban", s:"credit", lvl:1, e:"easy", h:"Lift it before applying for credit",
+ {id:"cr-ban", s:"credit", lvl:1, e:"easy", h:"Lift it before applying for credit", m:15,
   t:"Ban your credit report (free)",
   why:"Lenders check your credit report before approving a loan, credit card, buy-now-pay-later account or phone plan. A ban stops those checks, so a criminal holding your name, date of birth and address can't open credit in your name. It's free and doesn't affect your credit score.",
   warn:"Bans are free. Ignore ads, calls or sites offering to \"freeze your credit\" for a fee, and use only the bureau links in <a href='#sites'>Official websites</a>.",
   how:"Use the Equifax or Experian online form and ask it to pass the ban to the other two bodies, or apply to each yourself. You'll need ID such as your driver licence. Check you get a confirmation from each. The first ban lasts 21 days. Add the reminders below on the day you place the ban.",
   tool:"banIcs"},
- {id:"cr-extend", s:"credit", lvl:1, e:"easy", h:"Once a year",
+ {id:"cr-extend", s:"credit", lvl:1, e:"easy", h:"Once a year", m:10,
   t:"Extend the ban by day 15, then every 12 months so it stays on",
   why:"The first ban ends after 21 days unless you ask for an extension before then. Each body must remind you at least 5 business days before it ends and confirm any extension's length in writing. Extensions are free and unlimited.",
   how:"Lodge the extension around day 15 (Equifax suggests at least 5 days before expiry). Equifax and Experian extend for up to 12 months; TaleFin extends 21 days at a time. Set your next reminder from the end date in each confirmation. The calendar button adds a day-15 and a yearly reminder.",
   tool:"banIcs"},
- {id:"cr-lift", s:"credit", lvl:1, e:"easy", h:"Occasional",
+ {id:"cr-lift", s:"credit", lvl:1, e:"easy", h:"Occasional", m:0,
   t:"Lift the ban a few days before you apply for any credit yourself",
   why:"A lender can't approve your own application while the ban is on.",
   how:"<p><strong>Which bureau:</strong> ask the lender which credit reporting body it checks; you may only need to lift that one.</p><p><strong>Lifting:</strong> use the lift option on that body's ban form, or phone it, and confirm your ID. There's no fixed legal time limit, but removal is usually processed within one business day, so lift it 2 business days before you apply.</p><p><strong>Putting it back:</strong> once the application is settled, place a new ban the same way. It's usually in place the same or next business day and starts a new 21-day period, so add fresh calendar reminders.</p>"},
- {id:"cr-code", s:"credit", lvl:1, e:"easy", h:"None",
-  t:"Never share the code your telco texts to approve moving your number",
-  why:"Australian telcos must verify your identity before moving your number to another provider, usually with a code sent to your phone. That code is the only thing approving the move.",
-  warn:"Scammers phone pretending to be your telco and ask you to read the code out. That code approves the transfer, and then your bank codes go to them. Your telco will never ask you for it."},
- {id:"cr-report", s:"credit", lvl:2, e:"easy", h:"A few minutes",
+ {id:"cr-report", s:"credit", lvl:2, e:"easy", h:"A few minutes", m:30,
   t:"Check your free credit reports regularly",
   why:"An enquiry you don't recognise means someone has applied for credit using your details.",
   how:"Equifax and Experian each give a free report every 3 months; TaleFin lets you request yours whenever you need it. The bodies can hold different information, so check each. How often is up to you: every 3, 6 or 12 months all work, and alternating bodies spreads the effort.",
   tool:"reportIcs"},
- {id:"cr-telco", s:"credit", lvl:2, e:"easy", h:"None",
-  t:"Ask your mobile provider to add an account password or PIN",
-  why:"Your mobile number receives the SMS codes for many banks and accounts. Criminals contact telcos pretending to be you to move your number to a new SIM (a \"SIM swap\") or another provider, then receive your codes. An account password means anyone calling or visiting a store must also know it.",
-  how:"Call your telco or use its app and ask for a password or PIN on all account changes, including SIM replacements."},
- {id:"cr-mygov", s:"credit", lvl:2, e:"easy", h:"None",
-  t:"Switch myGov to a passkey, an authenticator app or Digital ID instead of SMS codes",
-  why:"SMS codes can be intercepted through SIM swaps and fake sign-in pages. myGov now accepts standard authenticator apps such as Google Authenticator, Microsoft Authenticator, Apple Passwords or 1Password, as well as passkeys and Digital ID (myID).",
-  how:"myGov: Account settings, then Sign in settings. You can add one authenticator. Set up a second method as a backup. The old myGov Code Generator app is being retired; see <a href='#latest-mygov'>Latest</a>."},
- {id:"cr-licence", s:"credit", lvl:3, e:"hard", h:"None ongoing",
-  t:"Replace your driver licence card if a breach exposed your licence and card numbers",
-  why:"Banks and telcos check ID through the national Document Verification Service, which needs both the licence number and the card number. A replacement card gets a new card number, so the stolen pair fails the check. Your licence number and expiry date stay the same.",
-  how:"<p><strong>When it's worth doing:</strong> states recommend replacing the card when both your licence number and card number were exposed. The licence number alone can't pass the check. If you've replaced or renewed your licence since you gave your details to the breached company, the card number has already changed.</p><p><strong>Cost:</strong> the normal replacement fee, but Queensland waives it for data breaches, and breached companies often reimburse it. Keep the breach notice and your receipt.</p><p><strong>Process:</strong> most states let you do it online and post the new card; a digital licence app can show the new card number straight away. You usually don't need a new photo for an online replacement; your state's site will tell you if you have to visit in person.</p><p><strong>Changing the licence number itself</strong> is a separate, harder process, usually only for proven identity theft with evidence such as a police report.</p>"+LICENCE_TABLE},
 
  /* ---------- accounts ---------- */
- {id:"ac-email", s:"accounts", lvl:1, e:"easy", h:"Low",
+ {id:"ac-email", s:"accounts", lvl:1, e:"easy", h:"Low", m:10,
   t:"Give your main email a unique password and app-based two-step sign-in",
   why:"Your email can reset almost every other password. Whoever controls it controls the rest.",
   how:"In your email account's security settings, turn on two-step verification with an authenticator app or passkey, and print the recovery codes."},
- {id:"ac-hibp", s:"accounts", lvl:1, e:"easy", h:"None",
+ {id:"ac-hibp", s:"accounts", lvl:1, e:"easy", h:"None", m:10,
   t:"Check haveibeenpwned.com and change passwords for any breached accounts",
   why:"It shows which breaches your email appears in, so you know which passwords are already on criminals' lists."},
- {id:"ac-pm", s:"accounts", lvl:2, e:"medium", h:"Lower than now",
+ {id:"ac-pm", s:"accounts", lvl:2, e:"medium", h:"Lower than now", m:60,
   t:"Use a password manager: KeePass or KeePassXC, Bitwarden, 1Password or Apple Passwords",
   why:"Nobody can remember 100 unique passwords. A manager remembers them and fills them only on the real site, which also protects you from lookalike phishing sites.",
-  how:"<p><strong>Two kinds to choose from:</strong></p><ul><li><strong>KeePass and KeePassXC</strong> are free, open-source programs. All your passwords live in one encrypted database file that you keep, on your own computer or a USB stick; no company holds a copy. KeePass is made for Windows; KeePassXC runs on Windows, Mac and Linux, and both open the same kind of file. Phone apps that open the file are available. Because the file is yours, so is the backup: keep one main file and 1–2 backup copies (see the backup item in <a href='#backups'>Backups and recovery kit</a>).</li><li><strong>Bitwarden, 1Password and Apple Passwords</strong> keep an encrypted vault in the company's cloud and sync it to all your devices for you. Easier on several devices; you rely on the company and on the account's sign-in.</li></ul><p>Whichever you choose, protect it with a long passphrase (five or more random words) that you don't use anywhere else.</p>",
+  how:"<p><strong>Two kinds to choose from:</strong></p><ul><li><strong>KeePass and KeePassXC</strong> are free, open-source programs. All your passwords live in one encrypted database file that you keep, on your own computer or a USB stick; no company holds a copy. KeePass is made for Windows; KeePassXC runs on Windows, Mac and Linux, and both open the same kind of file. Phone apps that open the file are available. Because the file is yours, so is the backup: keep one main file and 1–2 backup copies (see the backup item in <a href='#backups'>Backups</a>).</li><li><strong>Bitwarden, 1Password and Apple Passwords</strong> keep an encrypted vault in the company's cloud and sync it to all your devices for you. Easier on several devices; you rely on the company and on the account's sign-in.</li></ul><p>Whichever you choose, protect it with a long passphrase (five or more random words) that you don't use anywhere else.</p>",
   warn:"Fake copies of password managers that steal everything you store have been spread through search ads and lookalike sites (for example keeppaswrd.com). Download only from the addresses in <a href='#sites'>Official websites</a>."},
- {id:"ac-unique", s:"accounts", lvl:2, e:"medium", h:"None with a manager",
+ {id:"ac-unique", s:"accounts", lvl:2, e:"medium", h:"None with a manager", m:90,
   t:"Give every important site its own password",
   why:"Criminals take email and password pairs from one breach and try them on other sites (\"credential stuffing\"). Unique passwords make each breach a dead end."},
- {id:"ac-2fa", s:"accounts", lvl:2, e:"medium", h:"Low",
+ {id:"ac-2fa", s:"accounts", lvl:2, e:"medium", h:"Low", m:30,
   t:"Switch to passkeys or an authenticator app instead of SMS codes where offered",
   why:"SMS codes can be stolen through SIM swaps and fake sign-in pages. Passkeys can't be phished at all."},
- {id:"ac-browser", s:"accounts", lvl:2, e:"easy", h:"Low",
+ {id:"cr-mygov", s:"accounts", lvl:2, e:"easy", h:"None", m:10,
+  t:"Switch myGov to a passkey, an authenticator app or Digital ID instead of SMS codes",
+  why:"SMS codes can be intercepted through SIM swaps and fake sign-in pages. myGov now accepts standard authenticator apps such as Google Authenticator, Microsoft Authenticator, Apple Passwords or 1Password, as well as passkeys and Digital ID (myID).",
+  how:"myGov: Account settings, then Sign in settings. You can add one authenticator. Set up a second method as a backup. The old myGov Code Generator app is being retired; see <a href='#latest-mygov'>Latest</a>."},
+ {id:"ac-browser", s:"accounts", lvl:2, e:"easy", h:"Low", m:20,
   t:"Keep only low-value sites in browser password savers (Edge, Chrome, Safari)",
   why:"Password-stealing malware targets browser-saved passwords. Keep email, banking, government and any shop with a saved card or address in your password manager."},
- {id:"ac-browsergen", s:"accounts", lvl:2, e:"easy", h:"None",
+ {id:"ac-browsergen", s:"accounts", lvl:2, e:"easy", h:"None", m:0,
   t:"Let the browser generate a unique password for every site it saves",
   why:"Low-value sites still leak, and a reused password turns one leak into many."},
- {id:"ac-sync", s:"accounts", lvl:2, e:"easy", h:"None",
+ {id:"ac-sync", s:"accounts", lvl:2, e:"easy", h:"None", m:15,
   t:"Protect the Microsoft, Google or Apple account your browser and cloud storage sync to",
   why:"That account holds your synced passwords, your cloud files (possibly your password database) and often your email. Treat it like a master key: passkey or authenticator app, unique password, printed recovery codes."},
 
  /* ---------- email ---------- */
- {id:"em-recovery", s:"email", lvl:2, e:"easy", h:"None",
+ {id:"em-recovery", s:"email", lvl:2, e:"easy", h:"None", m:15,
   t:"Check every mailbox's recovery email and phone follow the upward rule",
   why:"An account is only as safe as its recovery email. If your bank-reset mailbox recovers through a junk address, the junk address becomes the weak point."},
- {id:"em-sso", s:"email", lvl:2, e:"easy", h:"Low",
+ {id:"em-sso", s:"email", lvl:2, e:"easy", h:"Low", m:0,
   t:"Use a separate login at shops instead of \"Sign in with Google\" or \"Sign in with Microsoft\"",
   why:"Signing in with your main account ties every shop to it and spreads its address. Separate logins keep a problem at one shop contained."},
- {id:"em-master", s:"email", lvl:3, e:"hard", h:"More inboxes",
+ {id:"em-master", s:"email", lvl:3, e:"hard", h:"More inboxes", m:30,
   t:"Create a private master-key mailbox for banks, government and account recovery",
   why:"If your shopping or bills address leaks, scammers still don't know the address that can reset your money accounts.",
   how:"Gmail or Outlook with a passkey or authenticator is very hard to break into. Proton Mail adds privacy (mail stored encrypted, no ad scanning) and keeps this mailbox separate from the account you use for everything else. Secure it before you use it."},
- {id:"em-move", s:"email", lvl:3, e:"medium", h:"None",
+ {id:"em-move", s:"email", lvl:3, e:"medium", h:"None", m:90,
   t:"Move banks, myGov, ATO, telco, your Apple/Google/Microsoft account and password manager to the master-key address"},
- {id:"em-bills", s:"email", lvl:3, e:"medium", h:"Another inbox",
-  t:"Create a bills mailbox and move each bill provider to it",
+ {id:"em-bills", s:"email", lvl:3, e:"medium", h:"Another inbox", m:60,
+  t:"Optional: create a separate bills mailbox and move each bill provider to it",
   why:"Utilities and insurers are breached often. Fake-bill emails then reach only an inbox where you expect only bills, and never your master key."},
- {id:"em-names", s:"email", lvl:3, e:"easy", h:"None",
+ {id:"em-names", s:"email", lvl:3, e:"easy", h:"None", m:5,
   t:"Choose mailbox names that don't reveal their purpose",
   why:"An address like bills@ or banking@ tells a scammer which inbox to target.",
   how:"<ul><li>Master key and bills: two unrelated words plus 3–4 digits (for example copper.tram4718), with no name, birth year or suburb.</li><li>Avoid words like bank, bills, secure, main, admin, private, finance.</li><li>No shared pattern between addresses (if personal is jsmith.home, jsmith.secure is the first guess).</li><li>Keep the master key a separate account: with Outlook, extra aliases sign in to the same account.</li><li>Use a generic display name, such as your first initial.</li></ul>"},
- {id:"em-old", s:"email", lvl:3, e:"medium", h:"None",
+ {id:"em-old", s:"email", lvl:3, e:"medium", h:"None", m:60,
   t:"Move accounts off old or spare addresses (job sites, old signups), then close or lock them down",
   why:"Forgotten mailboxes with old passwords are easy to take over, and can then reset other accounts.",
   warn:"Never close an address while any account still uses it for sign-in or recovery, or you may be locked out of that account."},
 
  /* ---------- aliases ---------- */
- {id:"al-setup", s:"aliases", lvl:3, e:"medium", h:"Low",
+ {id:"al-setup", s:"aliases", lvl:3, e:"medium", h:"Low", m:20,
   t:"Set up an alias service on your shopping mailbox",
   why:"Each shop gets its own address, so you can see who leaked it and switch just that one off.",
   how:"<p><strong>iCloud Hide My Email</strong> (iPhone, needs iCloud+): Settings, your name, iCloud, Hide My Email, Create New Address. In Safari, tap the email field and choose Hide My Email.</p><p><strong>SimpleLogin</strong> (any device): sign up at simplelogin.io with your shopping email as the receiving mailbox, turn on two-step sign-in, install the browser extension or app, then click its icon in any sign-up form.</p><p><strong>Gmail \"+\" trick</strong> (free, weakest): use yourname+shopname@gmail.com. Spammers can strip the \"+\" part.</p>"},
- {id:"al-keep", s:"aliases", lvl:3, e:"easy", h:"None",
-  t:"Use aliases for shops you keep an account with; send one-off signups to your junk mailbox",
+ {id:"al-keep", s:"aliases", lvl:3, e:"easy", h:"None", m:0,
+  t:"Use aliases for shops you keep an account with; send one-off signups to your junk mailbox (or straight to your shopping mailbox if you don't have one)",
   why:"Free plans have a limited number of aliases, so save them for accounts that matter."},
- {id:"al-never", s:"aliases", lvl:3, e:"easy", h:"None",
+ {id:"al-never", s:"aliases", lvl:3, e:"easy", h:"None", m:0,
   t:"Never use an alias for banks, myGov, ATO, telco or your password manager",
   why:"If the alias service ever failed or closed, you could lose the email you need to recover those accounts."},
- {id:"al-save", s:"aliases", lvl:3, e:"easy", h:"None",
+ {id:"al-save", s:"aliases", lvl:3, e:"easy", h:"None", m:0,
   t:"Save each alias in your password manager with that shop's login",
   why:"You'll need the exact alias to sign in or reset the password."},
- {id:"al-spam", s:"aliases", lvl:3, e:"easy", h:"Occasional",
+ {id:"al-spam", s:"aliases", lvl:3, e:"easy", h:"Occasional", m:0,
   t:"If an alias gets spam, move the shop to a new alias, then switch the old one off",
-  why:"Switching off first would lock you out of that shop's password resets."},
- {id:"al-secure", s:"aliases", lvl:3, e:"easy", h:"None",
+  why:"Spam arriving at an alias shows that shop leaked, sold or lost your address. A fresh alias cuts the spammers off while you keep your account at the shop, and nothing else you use is affected.",
+  warn:"Do it in this order. If you switch the old alias off before changing the shop's account to the new one, the shop's password-reset emails go nowhere and you can be locked out."},
+ {id:"al-secure", s:"aliases", lvl:3, e:"easy", h:"None", m:10,
   t:"Protect the alias service account with a unique password and two-step sign-in",
   why:"If you lose that account, you lose every alias with it."},
 
  /* ---------- companies ---------- */
- {id:"co-blank", s:"companies", lvl:1, e:"easy", h:"None",
+ {id:"co-blank", s:"companies", lvl:1, e:"easy", h:"None", m:0,
   t:"Leave optional fields blank and skip loyalty programs you don't use",
   why:"A company can't leak details it never collected."},
- {id:"co-id", s:"companies", lvl:1, e:"easy", h:"None",
+ {id:"co-id", s:"companies", lvl:1, e:"easy", h:"None", m:0,
   t:"When asked for ID, ask whether it can be sighted instead of copied",
   why:"Copies of licences and passports kept on file are what make breaches dangerous for identity theft."},
- {id:"co-list", s:"companies", lvl:2, e:"medium", h:"None",
+ {id:"co-list", s:"companies", lvl:2, e:"medium", h:"None", m:30,
   t:"List every company that holds your details",
   why:"You can't clean up what you've forgotten about.",
   how:"Think through banks, insurers, telcos, utilities, retailers, loyalty programs, job sites, gyms and old employers. Searching your email for \"welcome\" or \"verify your email\" finds most of them."},
- {id:"co-close", s:"companies", lvl:2, e:"medium", h:"None",
+ {id:"co-close", s:"companies", lvl:2, e:"medium", h:"None", m:60,
   t:"Close dormant accounts and ask for your data to be deleted",
   why:"Accounts at companies you no longer use are pure risk: they can still be breached."},
- {id:"co-letter", s:"companies", lvl:2, e:"medium", h:"None",
+ {id:"co-letter", s:"companies", lvl:2, e:"medium", h:"None", m:30,
   t:"Send the access and deletion letter to former providers",
-  why:"Companies must destroy information they no longer need, but many only act when asked.",
+  why:"Companies must destroy information they no longer need, but many only act when asked. Former providers often still hold a lot: an old electricity, gas or water retailer, insurer, telco, internet provider, gym or car-hire company may have your full name, address, phone, date of birth, driver licence number, car registration and bank or card details. Put together from one or two breaches, that's enough for a criminal to pose as you, answer security questions or open accounts in your name.",
   how:"Use the template in <a href='#letter'>Letter: access and deletion request</a> and note the date in its tracker."},
- {id:"co-oaic", s:"companies", lvl:2, e:"medium", h:"None",
+ {id:"co-oaic", s:"companies", lvl:2, e:"medium", h:"None", m:20,
   t:"Complain to the OAIC if a company doesn't respond within 30 days",
   why:"The OAIC is the regulator that can make a company respond."},
- {id:"co-name", s:"companies", lvl:3, e:"easy", h:"None",
+ {id:"co-name", s:"companies", lvl:3, e:"easy", h:"None", m:0,
   t:"Use a slightly different name or initial for each loyalty program",
   why:"When scam mail arrives addressed to that variation, you know which company leaked it."},
+ {id:"cr-licence", s:"companies", lvl:3, e:"hard", h:"None ongoing", m:30,
+  t:"Replace your driver licence card if a breach exposed your licence and card numbers",
+  why:"Banks and telcos check ID through the national Document Verification Service, which needs both the licence number and the card number. A replacement card gets a new card number, so the stolen pair fails the check. Your licence number and expiry date stay the same.",
+  how:"<p><strong>When it's worth doing:</strong> states recommend replacing the card when both your licence number and card number were exposed. The licence number alone can't pass the check. If you've replaced or renewed your licence since you gave your details to the breached company, the card number has already changed.</p><p><strong>Cost:</strong> the normal replacement fee, but Queensland waives it for data breaches, and breached companies often reimburse it. Keep the breach notice and your receipt.</p><p><strong>Process:</strong> most states let you do it online and post the new card; a digital licence app can show the new card number straight away. You usually don't need a new photo for an online replacement; your state's site will tell you if you have to visit in person.</p><p><strong>Changing the licence number itself</strong> is a separate, harder process, usually only for proven identity theft with evidence such as a police report.</p>"+LICENCE_TABLE},
 
  /* ---------- scams ---------- */
- {id:"sc-hangup", s:"scams", lvl:1, e:"easy", h:"None",
+ {id:"sc-hangup", s:"scams", lvl:1, e:"easy", h:"None", m:0,
   t:"Hang up on anyone claiming to be your bank, the ATO or your telco, and call back on the official number",
   why:"Breached details make scam calls sound genuine. Real organisations won't mind you calling back.",
   warn:"Scammers can make your phone display a real organisation's number or name, and can text into the same message thread as your bank. Neither proves the call or message is genuine."},
- {id:"sc-code", s:"scams", lvl:1, e:"easy", h:"None",
+ {id:"sc-code", s:"scams", lvl:1, e:"easy", h:"None", m:10,
   t:"Agree a family code word for emergency calls and messages",
-  why:"AI can clone a voice from a few seconds of audio, making \"I've lost my phone, send money\" calls convincing. A word only the family knows defeats them."},
- {id:"sc-update", s:"scams", lvl:1, e:"easy", h:"None",
+  why:"Scammers can now copy a person's voice from a few seconds of audio, for example a video posted on social media or a voicemail greeting. They then call or send a voice message as a family member in trouble (\"I've had an accident\", \"I've lost my phone, please send money now\"), and the voice sounds exactly right. A code word works like a password for your family: a scammer can copy a voice, but not a word they've never heard.",
+  warn:"These calls are built to cause panic: crying, background noise, \"don't tell Mum\", \"there's no time\". Any urgent request for money or bank details by phone, text or voice message is a reason to stop and check, however real it sounds.",
+  how:"<p><strong>Choose it together, in person</strong>, not by text, email or social media. Pick something odd and random that nobody could guess or find online, such as \"purple kangaroo toaster\". Avoid pets' names, streets, birthdays, teams and nicknames.</p><p><strong>Who needs to know it:</strong> everyone who might ring asking for help or money, and everyone they might ring: partner, children, parents, grandparents, and anyone who looks after them.</p><p><strong>How to use it:</strong> if someone calls or messages saying they're in trouble and need money or details urgently, ask \"What's our word?\" No word, or the wrong one: hang up and call them back on the number you already have for them. A real family member won't mind.</p><p><strong>Keep it working:</strong> never post it, put it in a family group chat or save it in your phone's notes. Ask for it now and then so nobody forgets, and choose a new one if you think someone outside the family has heard it.</p>"},
+ {id:"sc-update", s:"scams", lvl:1, e:"easy", h:"None", m:10,
   t:"Turn on automatic updates for phone, computer and router",
   why:"Updates fix the security holes criminals use to break in."},
- {id:"sc-remote", s:"scams", lvl:1, e:"easy", h:"None",
+ {id:"sc-remote", s:"scams", lvl:1, e:"easy", h:"None", m:0,
   t:"Never install remote-access apps (AnyDesk, TeamViewer) because a caller asked",
   why:"These apps hand the caller full control of your device, including your banking.",
   warn:"Callers posing as your bank, telco, Microsoft or the NBN often say your device or account has been hacked and that they need to \"fix\" it remotely. Hang up."},
- {id:"sc-social", s:"scams", lvl:2, e:"easy", h:"None",
+ {id:"sc-social", s:"scams", lvl:2, e:"easy", h:"None", m:20,
   t:"Remove birthday, workplace, pets' names and schools from social media",
   why:"These are common security answers and identity checks."},
- {id:"sc-router", s:"scams", lvl:2, e:"easy", h:"None",
+ {id:"sc-router", s:"scams", lvl:2, e:"easy", h:"None", m:15,
   t:"Change the router's default admin password",
   why:"Default router passwords are published online."},
- {id:"sc-mail", s:"scams", lvl:2, e:"easy", h:"None",
+ {id:"sc-mail", s:"scams", lvl:2, e:"easy", h:"None", m:15,
   t:"Lock your letterbox and shred financial mail",
   why:"Mail theft is still a common start for identity fraud."},
- {id:"sc-silent", s:"scams", lvl:3, e:"hard", h:"None",
+ {id:"sc-silent", s:"scams", lvl:3, e:"hard", h:"None", m:30,
   t:"Consider silent enrolment on the electoral roll if you have a safety reason",
   why:"It hides your address from the public roll. You need to show a real risk to your safety or your family's."},
 
  /* ---------- backups ---------- */
- {id:"bk-codes", s:"backups", lvl:1, e:"easy", h:"None",
+ {id:"bk-codes", s:"backups", lvl:1, e:"easy", h:"None", m:10,
   t:"Print recovery codes for your main email, Apple/Google/Microsoft account and password manager",
   why:"If you lose your phone or authenticator, these codes are how you get back in."},
- {id:"bk-kit", s:"backups", lvl:1, e:"easy", h:"None",
+ {id:"bk-kit", s:"backups", lvl:1, e:"easy", h:"None", m:20,
   t:"Write a recovery kit and seal it somewhere safe",
   why:"One envelope that gets you back into everything after a lost phone, a fire or a lockout.",
   how:"<ul><li>Password manager master password and recovery code</li><li>Main email address, password and recovery codes</li><li>The email address your myID uses (setting up with a different one locks your myID)</li><li>Apple/Google/Microsoft recovery codes and your telco account PIN</li><li>Bank fraud phone numbers and your phone's IMEI number</li></ul><p>Keep it in a sealed envelope in a fire-resistant box at home; a second copy can go with a trusted person.</p>"},
- {id:"bk-export", s:"backups", lvl:2, e:"easy", h:"A few minutes every 3–12 months",
+ {id:"bk-export", s:"backups", lvl:2, e:"easy", h:"A few minutes every 3–12 months", m:20,
   t:"Keep one main password database and 1–2 encrypted backup copies, refreshed every 3, 6 or 12 months",
   why:"If your computer dies, the file is damaged, ransomware locks it or a cloud account is lost, a recent backup is the only way back into every account. A second copy kept away from home also covers fire and burglary.",
   how:"<ul><li><strong>One main file:</strong> only ever add or change passwords in the main database. Treat every other copy as a backup, never a working copy; editing two copies leaves you with two different versions.</li><li><strong>Backup 1:</strong> a USB stick at home, kept with the recovery kit.</li><li><strong>Backup 2 (optional):</strong> a USB stick with a trusted person or at another address.</li><li><strong>Refresh:</strong> copy the main file over the backups on a schedule that suits how often you add accounts: every 3 months if often, every 6 or 12 months if rarely. Also refresh after a big change, such as a new bank. Write the date on each stick.</li><li><strong>Test:</strong> after copying, open the backup with your master password to check it works.</li></ul><p><strong>By manager:</strong> KeePass/KeePassXC: copy the database file itself, and use the Argon2 setting with a long passphrase, because anyone who gets the file can try to guess the password offline. Bitwarden: export as .json (Encrypted), password protected. 1Password: print the Emergency Kit. Apple and Google Passwords: syncing to your account is the backup.</p>",
   warn:"Never keep an unencrypted export (.csv or plain .json): it is every password in readable form. Only keep encrypted backups, and store the sticks somewhere safe.",
   tool:"backupIcs"},
- {id:"bk-auth", s:"backups", lvl:2, e:"easy", h:"None",
+ {id:"bk-auth", s:"backups", lvl:2, e:"easy", h:"None", m:5,
   t:"Turn on cloud backup in your authenticator app",
   why:"Without it, a lost phone means resetting two-step sign-in on every account."},
- {id:"bk-test", s:"backups", lvl:2, e:"medium", h:"Once a year",
+ {id:"bk-test", s:"backups", lvl:2, e:"medium", h:"Once a year", m:30,
   t:"Once a year, test the kit by signing in on a spare device using only the kit",
   why:"A backup you haven't tested is a hope, not a backup."},
- {id:"bk-passkey", s:"backups", lvl:3, e:"medium", h:"Low",
+ {id:"bk-passkey", s:"backups", lvl:3, e:"medium", h:"Low", m:15,
   t:"Add a second passkey or a hardware security key to your main email",
   why:"Passkeys can't be exported as a reliable backup file, so a second one on another device is the backup."},
 
  /* ---------- phone ---------- */
- {id:"ph-pass", s:"phone", lvl:1, e:"easy", h:"Low",
+ {id:"ph-pass", s:"phone", lvl:1, e:"easy", h:"Low", m:2,
   t:"Use a 6-digit or longer phone passcode that isn't a birthday or pattern",
   why:"Your phone opens your email, banking apps and codes."},
- {id:"ph-find", s:"phone", lvl:1, e:"easy", h:"None",
+ {id:"ph-find", s:"phone", lvl:1, e:"easy", h:"None", m:2,
   t:"Turn on Find My (iPhone) or Find Hub (Android)",
   why:"Lets you lock or erase a lost phone from another device."},
- {id:"ph-sim", s:"phone", lvl:1, e:"easy", h:"Low",
+ {id:"ph-sim", s:"phone", lvl:1, e:"easy", h:"Low", m:5,
   t:"Set a SIM PIN",
   why:"Stops a thief putting your SIM in another phone to receive your codes."},
- {id:"ph-theft", s:"phone", lvl:2, e:"easy", h:"Low",
+ {id:"cr-code", s:"phone", lvl:1, e:"easy", h:"None", m:0,
+  t:"Never share the code your telco texts to approve moving your number",
+  why:"Australian telcos must verify your identity before moving your number to another provider, usually with a code sent to your phone. That code is the only thing approving the move.",
+  warn:"Scammers phone pretending to be your telco and ask you to read the code out. That code approves the transfer, and then your bank codes go to them. Your telco will never ask you for it."},
+ {id:"ph-theft", s:"phone", lvl:2, e:"easy", h:"Low", m:2,
   t:"Turn on Stolen Device Protection (iPhone) or Theft Protection (Android)",
   why:"Requires Face ID or your fingerprint for sensitive changes, even if a thief watched you type your passcode."},
- {id:"ph-imei", s:"phone", lvl:2, e:"easy", h:"None",
+ {id:"cr-telco", s:"phone", lvl:2, e:"easy", h:"None", m:15,
+  t:"Ask your mobile provider to add an account password or PIN",
+  why:"Your mobile number receives the SMS codes for many banks and accounts. Criminals contact telcos pretending to be you to move your number to a new SIM (a \"SIM swap\") or another provider, then receive your codes. An account password means anyone calling or visiting a store must also know it.",
+  how:"Call your telco or use its app and ask for a password or PIN on all account changes, including SIM replacements."},
+ {id:"ph-imei", s:"phone", lvl:2, e:"easy", h:"None", m:2,
   t:"Record your phone's IMEI number (dial *#06#) in your recovery kit",
   why:"Your telco needs it to block a stolen handset."},
 
  /* ---------- legacy ---------- */
- {id:"lg-will", s:"legacy", lvl:2, e:"medium", h:"None",
-  t:"Make or update your will and enduring power of attorney, and mention your digital accounts",
-  why:"A will covers what happens after you die. An enduring power of attorney lets someone you choose manage your money if you can't, for example after a stroke; without one, your family may need a tribunal order. Some states also have an enduring guardian for health and lifestyle decisions.",
-  how:"Names and forms differ between states. Use a lawyer, your state's public trustee or legal aid. Don't write passwords in the will, because many people may read it. Instead, leave a sealed note with your executor saying where the recovery kit is."},
- {id:"lg-contact", s:"legacy", lvl:2, e:"easy", h:"None",
+ {id:"lg-contact", s:"legacy", lvl:2, e:"easy", h:"None", m:10,
   t:"Add an Apple Legacy Contact or set up Google's Inactive Account Manager",
   why:"Lets a trusted person access your photos and account data after your death without needing your password.",
   how:"iPhone: Settings, your name, Sign-In & Security, Legacy Contact. Google: myaccount.google.com/inactive."},
- {id:"lg-emergency", s:"legacy", lvl:2, e:"medium", h:"None",
+ {id:"lg-emergency", s:"legacy", lvl:2, e:"medium", h:"None", m:15,
   t:"Give a trusted person emergency access to your passwords",
   why:"Without it, the person handling your affairs may be locked out of everything.",
   how:"Bitwarden and 1Password have emergency access features on some plans. With a KeePass file, tell the person where the recovery kit and a backup copy of the file are."},
- {id:"lg-list", s:"legacy", lvl:2, e:"medium", h:"None",
+ {id:"lg-list", s:"legacy", lvl:2, e:"medium", h:"None", m:30,
   t:"Keep a list of your banks, super fund, insurers and key accounts with your will",
   why:"Executors often don't know which accounts exist."},
+ {id:"lg-will", s:"legacy", lvl:3, e:"hard", h:"None", m:180,
+  t:"Make or update your will and enduring power of attorney, and mention your digital accounts",
+  why:"A will says who gets what after you die and who sorts it out. Without one (dying \"intestate\"), your state's law decides who inherits, which may not be who you would choose: in NSW, for example, stepchildren and in-laws get nothing. Your family must then apply to the Supreme Court for permission to manage the estate, which costs court and legal fees from the estate and can take weeks or months while bills and assets wait. If no relatives can be found, a public trustee may administer the estate and charge for it, and in the end it can go to the state. An enduring power of attorney lets someone you choose manage your money if you can't, for example after a stroke; without one, your family may need a tribunal order. Some states also have an enduring guardian for health and lifestyle decisions.",
+  how:"<p><strong>Where to get it done:</strong> a lawyer, your state's public trustee, or legal aid. Will kits and online wills are the cheapest; if you use one, consider having a lawyer or the public trustee check it. Names and forms differ between states.</p><p><span class='dated'>Dated Dec 2026</span> <strong>Rough costs:</strong> will kits and online wills about $30 to $200; public trustees from free (Queensland makes simple wills free, and NSW is free for people on the full age pension) to a few hundred dollars; a lawyer from about $400 for a simple will to $3,000 or more for a complex estate. A power of attorney costs extra, and doing it with the will is often cheaper. If you name the public trustee as executor, it charges fees from your estate after you die. Compare that with dying without a will: in Queensland the court and advertising fees alone are about $1,000 before the family can deal with the estate, and more than double that with a lawyer's help.</p><p><strong>How long:</strong> a few hours over one or two appointments for a simple estate, such as a home, a few bank accounts and some shares. Allow a few weeks if you have a business or company, a family trust, lots of investments, overseas assets or a blended family.</p><p><strong>Digital accounts:</strong> don't write passwords in the will, because many people may read it. Instead, leave a sealed note with your executor saying where the recovery kit is.</p>"},
 
  /* ---------- prepare ---------- */
- {id:"pr-card", s:"prepare", lvl:1, e:"easy", h:"None",
+ {id:"pr-card", s:"prepare", lvl:1, e:"easy", h:"None", m:0,
   t:"Carry one physical card, not only your phone wallet",
   why:"A flat or lost phone shouldn't leave you unable to pay."},
- {id:"pr-cash", s:"prepare", lvl:2, e:"easy", h:"None",
+ {id:"pr-cash", s:"prepare", lvl:1, e:"easy", h:"None", m:30,
   t:"Keep cash for 1–2 weeks of essentials, in $10, $20 and $50 notes plus coins",
   why:"Card systems and phone networks do go down. Shops may not be able to give change during an outage.",
   how:"Groceries, fuel and medicines only; $300–$1,000 suits many households. Bills paid by direct debit don't need cash."},
- {id:"pr-store", s:"prepare", lvl:2, e:"easy", h:"None",
+ {id:"pr-store", s:"prepare", lvl:2, e:"easy", h:"None", m:15,
   t:"Store the cash hidden and fire-resistant, and check your contents insurance cash limit",
   why:"Many policies only cover a few hundred dollars of cash."},
- {id:"pr-bank", s:"prepare", lvl:2, e:"medium", h:"None",
+ {id:"pr-bank", s:"prepare", lvl:2, e:"medium", h:"None", m:45,
   t:"Open an account at a second, unrelated bank with its own physical card",
   why:"A hack or outage at one bank then doesn't cut you off. Ideally use a different card network (one Visa, one Mastercard). Check the banks aren't owned by the same group."},
- {id:"pr-power", s:"prepare", lvl:2, e:"easy", h:"None",
+ {id:"pr-power", s:"prepare", lvl:2, e:"easy", h:"None", m:5,
   t:"Keep a charged power bank at home",
   why:"Keeps your phone, and your banking and two-step codes, working through a power outage."},
- {id:"pr-numbers", s:"prepare", lvl:2, e:"easy", h:"None",
+ {id:"pr-numbers", s:"prepare", lvl:2, e:"easy", h:"None", m:10,
   t:"Keep bank, telco and IDCARE phone numbers on paper",
   why:"You'll need them most when your phone or computer isn't working."},
 
  /* ---------- review ---------- */
- {id:"rv-calendar", s:"review", lvl:2, e:"easy", h:"10 minutes a month",
+ {id:"rv-calendar", s:"review", lvl:2, e:"easy", h:"10 minutes a month", m:5,
   t:"Add the monthly, 3-monthly and yearly review reminders to your calendar",
-  why:"Credit bans lapse and recovery kits go stale unless something reminds you.",
+  why:"Most of this checklist is set up once and then left alone, but a few things quietly run out or go stale: credit bans end unless you extend them, free credit reports only help if you look at them, and backups and the recovery kit fall behind as you add accounts or change how you sign in. Fraud is also easier to deal with when it's caught early: the sooner you report a charge you don't recognise, the better your bank's chance of stopping and reversing it, and card disputes have time limits. Calendar reminders do the remembering for you, so each check takes a few minutes instead of being forgotten.",
+  how:"<p><strong>What each reminder covers</strong> (also in the table at the top of this topic):</p><ul><li><strong>Every month (about 10 minutes):</strong> read through your bank and card statements, or the transaction list in your banking app, and query anything you don't recognise, even a small amount.</li><li><strong>Every 3 months (about 30 minutes):</strong> check your free credit reports, check your email address at haveibeenpwned.com, delete apps and accounts you no longer use, and refresh your password database backups.</li><li><strong>Every year (about an hour):</strong> extend your credit bans, update and test the recovery kit, check who has emergency access to your accounts, send the deletion letter to companies you've left, and re-read the Latest section of this page.</li></ul><p><strong>Adding them:</strong> press the button below. A small calendar file downloads; it's made on your device and nothing is sent anywhere. Open it and your calendar adds three repeating events, the first in a month, 3 months and a year from today. On an iPhone, iPad or Mac, or in Outlook, opening the file is enough. For Google Calendar, use a computer: open Settings, then Import &amp; export, and choose the file. Afterwards, move each event to a day and time that suits you.</p><p>If you've already added the credit ban, credit report or password backup reminders from earlier items, some checks will come up twice; delete whichever you don't need.</p>",
   tool:"reviewIcs"}
 ];
 
@@ -816,9 +859,23 @@ var SITES = [
   var DONE_KEY = 'pdsc-done-v2', PLAN_KEY = 'pdsc-plan-v2', UI_KEY = 'pdsc-ui-v2';
   var EFFORT_RANK = {easy:0, medium:1, hard:2};
   var EFFORT_LABEL = {easy:'Easy', medium:'Medium', hard:'Hard'};
-  var PLAN_NAMES = {1:'Level 1', 2:'Levels 1 and 2', 3:'All levels'};
-  var secById = {}; SECTIONS.forEach(function(s, i){ s.order = i; secById[s.id] = s; });
-  ITEMS.forEach(function(it, i){ it.order = i; });
+  var PLAN_NAMES = {q:'Quick wins', 1:'Level 1', 2:'Levels 1 and 2', 3:'All levels'};
+  /* The items a preset plan contains: 'q' = the QUICK list, 1-3 = that level and below. */
+  function presetPlan(v){ var p = {}; ITEMS.forEach(function(it){ if (v === 'q' ? QUICK.indexOf(it.id) >= 0 : it.lvl <= +v) p[it.id] = true; }); return p; }
+  var secById = {}, itemById = {}, perSec = {};
+  SECTIONS.forEach(function(s, i){ s.order = i; s.num = i + 1; secById[s.id] = s; });
+  ITEMS.forEach(function(it, i){
+    it.order = i; itemById[it.id] = it;
+    perSec[it.s] = (perSec[it.s] || 0) + 1;
+    it.num = (secById[it.s] ? secById[it.s].num : '?') + '.' + perSec[it.s];
+    if (typeof it.m !== 'number') it.m = 0;
+  });
+  function secTitle(s){ return s.num + '. ' + (s.label ? s.label + ': ' : '') + s.title; }
+  function secTitleHtml(s){ return '<span class="num">' + s.num + '.</span> ' + (s.label ? '<span class="seclabel">' + esc(s.label) + ':</span> ' : '') + esc(s.title); }
+  /* Times: a single item ("5 min", "No setup") and a total ("about 1 h 30 min"). */
+  function fmtMin(m){ if (!m) return 'No setup'; if (m < 60) return m + ' min'; var h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + r + ' min' : ''); }
+  function fmtTotal(m){ if (!m) return ''; if (m >= 60) m = Math.round(m / 5) * 5; return 'about ' + fmtMin(m); }
+  function sumMin(list){ return list.reduce(function(a, it){ return a + (it.m || 0); }, 0); }
 
   function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
   function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
@@ -830,26 +887,26 @@ var SITES = [
   var openState = ui.open || {};
   function isOpen(key, def){ return Object.prototype.hasOwnProperty.call(openState, key) ? openState[key] : def; }
   function saveOpen(){ ui.open = openState; store(UI_KEY, ui); }
-  if (firstVisit) { plan = {}; ITEMS.forEach(function(it){ if (it.lvl === 1) plan[it.id] = true; }); }
+  if (firstVisit) plan = presetPlan('q');
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function para(s){ if (!s) return ''; return /^\s*</.test(s) ? s : '<p>' + s + '</p>'; }
+  function orderCmp(a, b){
+    if (ui.order === 'easy') return EFFORT_RANK[a.e] - EFFORT_RANK[b.e];
+    if (ui.order === 'quick') return a.m - b.m;
+    return 0;
+  }
   function sorted(list){
-    return list.slice().sort(function(a, b){
-      if (ui.order === 'easy') { var d = EFFORT_RANK[a.e] - EFFORT_RANK[b.e]; if (d) return d; }
-      return a.order - b.order;
-    });
+    return list.slice().sort(function(a, b){ return orderCmp(a, b) || (a.order - b.order); });
   }
-  /* Plan view and PDF: within a topic, lower levels first (or easiest first, then level). */
+  /* Plan view and PDF: within a topic, lower levels first (or easiest/quickest first, then level). */
   function planSorted(list){
-    return list.slice().sort(function(a, b){
-      if (ui.order === 'easy') { var d = EFFORT_RANK[a.e] - EFFORT_RANK[b.e]; if (d) return d; }
-      return (a.lvl - b.lvl) || (a.order - b.order);
-    });
+    return list.slice().sort(function(a, b){ return orderCmp(a, b) || (a.lvl - b.lvl) || (a.order - b.order); });
   }
-  /* Which level preset matches the plan: 1, 2, 3, 0 (empty) or null (custom). */
+  /* Which preset matches the plan: 'q' (quick wins), 1, 2, 3, 0 (empty) or null (custom). */
   function getPreset(){
-    var r = null;
+    var r = null, q = presetPlan('q');
+    if (ITEMS.every(function(it){ return !!plan[it.id] === !!q[it.id]; })) return 'q';
     [1,2,3,0].some(function(n){ if (ITEMS.every(function(it){ return !!plan[it.id] === (it.lvl <= n); })) { r = n; return true; } return false; });
     return r;
   }
@@ -873,12 +930,13 @@ var SITES = [
     return '';
   }
 
-  /* Each item: title on one line, then tags and the Details toggle on one line, then the details (hidden unless shown). */
+  /* Each item: number and title on one line, then tags and the Details toggle on one line, then the details (hidden unless shown). */
   function itemHtml(it, mode){
     var inPlan = !!plan[it.id], isDone = !!done[it.id];
     var hasMore = !!(it.why || it.how || it.tool || it.warn || it.limits);
     var showMore = hasMore && !!ui.details;
     var meta = '<span class="tag ' + it.e + '">' + EFFORT_LABEL[it.e] + '</span>' +
+      '<span title="Rough one-off setup time">Time: ' + fmtMin(it.m) + '</span>' +
       '<span>Hassle: ' + esc(it.h || 'None') + '</span>' +
       '<span class="tag lvl">Level ' + it.lvl + '</span>';
     if (it.warn) meta += '<span class="tag warn">Warning</span>';
@@ -894,8 +952,8 @@ var SITES = [
         toolHtml(it) + '</div>';
     }
     return '<li class="item' + (isDone ? ' isdone' : '') + (mode === 'topics' && !inPlan ? ' notinplan' : '') + '" data-id="' + it.id + '">' +
-      '<div class="row"><input type="checkbox" class="done" data-id="' + it.id + '"' + (isDone ? ' checked' : '') + ' aria-label="Done: ' + esc(it.t) + '">' +
-      '<div class="main"><div class="txt">' + esc(it.t) + '</div><div class="meta">' + meta + '</div>' + more + '</div></div></li>';
+      '<div class="row"><input type="checkbox" class="done" data-id="' + it.id + '"' + (isDone ? ' checked' : '') + ' aria-label="Done: ' + esc(it.num + ' ' + it.t) + '">' +
+      '<div class="main"><div class="txt"><span class="num">' + it.num + '</span> ' + esc(it.t) + '</div><div class="meta">' + meta + '</div>' + more + '</div></div></li>';
   }
 
   /* ---------- views ---------- */
@@ -912,12 +970,14 @@ var SITES = [
     }
     var preset = getPreset();
     var name = PLAN_NAMES[preset] || 'My plan (custom)';
-    var inner = '<p class="planhint noprint">Level 1 covers the biggest risks in about an hour; Levels 2 and 3 add more protection for more setup. Change your plan with <strong>Plan</strong> in the toolbar.</p>';
+    var l1 = sumMin(ITEMS.filter(function(it){ return it.lvl === 1; }));
+    var qw = sumMin(ITEMS.filter(function(it){ return QUICK.indexOf(it.id) >= 0; }));
+    var inner = '<p class="planhint noprint">Quick wins give the most protection for the least time (' + fmtTotal(qw) + '). Level 1 covers the biggest risks in ' + fmtTotal(l1) + '; Levels 2 and 3 add more protection for more setup. Times are rough one-off setup estimates. Change your plan with <strong>Plan</strong> in the toolbar.</p>';
     SECTIONS.forEach(function(s){
       var sl = planSorted(chosen.filter(function(it){ return it.s === s.id; }));
       if (!sl.length) return;
       var key = 'p-' + s.id;
-      inner += '<details class="grp sec" data-key="' + key + '"' + (isOpen(key, true) ? ' open' : '') + '><summary><h3>' + esc(s.title) + '</h3><span class="count" data-count="' + key + '"></span></summary><ul class="items">' +
+      inner += '<details class="grp sec" data-key="' + key + '"' + (isOpen(key, true) ? ' open' : '') + '><summary><h3>' + secTitleHtml(s) + '</h3><span class="count" data-count="' + key + '"></span></summary><ul class="items">' +
         sl.map(function(it){ return itemHtml(it, 'plan'); }).join('') + '</ul></details>';
     });
     planView.innerHTML = '<details class="grp lvl" data-key="pAll"' + (isOpen('pAll', true) ? ' open' : '') + '><summary><h2>' + esc(name) + '</h2><span class="count" data-count="pAll"></span></summary>' + inner + '</details>';
@@ -926,17 +986,17 @@ var SITES = [
   function renderTopics(){
     topicsView.innerHTML = SECTIONS.map(function(s){
       var list = sorted(ITEMS.filter(function(it){ return it.s === s.id; }));
-      return '<details class="section" data-key="t-' + s.id + '" id="' + s.id + '"' + (isOpen('t-' + s.id, false) ? ' open' : '') + '><summary><h2>' + esc(s.title) + '</h2><span class="count"></span></summary><div class="body">' +
+      return '<details class="section" data-key="t-' + s.id + '" id="' + s.id + '"' + (isOpen('t-' + s.id, false) ? ' open' : '') + '><summary><h2>' + secTitleHtml(s) + '</h2><span class="count"></span></summary><div class="body">' +
         (s.intro || '') + '<ul class="items">' + list.map(function(it){ return itemHtml(it, 'topics'); }).join('') + '</ul></div></details>';
     }).join('');
   }
 
   function renderPlanner(){
-    var html = '<tr><th class="inc">In plan</th><th>Item</th><th>Level</th><th>Effort</th><th>Hassle</th></tr>';
+    var html = '<tr><th class="inc">In plan</th><th>Item</th><th>Level</th><th>Effort</th><th>Time</th><th>Hassle</th></tr>';
     SECTIONS.forEach(function(s){
-      html += '<tr class="sechead"><td></td><td colspan="4">' + esc(s.title) + '</td></tr>';
+      html += '<tr class="sechead"><td></td><td colspan="5">' + esc(secTitle(s)) + '</td></tr>';
       ITEMS.filter(function(it){ return it.s === s.id; }).forEach(function(it){
-        html += '<tr><td class="inc"><input type="checkbox" data-plan="' + it.id + '"' + (plan[it.id] ? ' checked' : '') + ' aria-label="Include: ' + esc(it.t) + '"></td><td>' + esc(it.t) + '</td><td>' + it.lvl + '</td><td><span class="tag ' + it.e + '">' + EFFORT_LABEL[it.e] + '</span></td><td>' + esc(it.h || 'None') + '</td></tr>';
+        html += '<tr><td class="inc"><input type="checkbox" data-plan="' + it.id + '"' + (plan[it.id] ? ' checked' : '') + ' aria-label="Include: ' + esc(it.num + ' ' + it.t) + '"></td><td><span class="num">' + it.num + '</span> ' + esc(it.t) + '</td><td>' + it.lvl + '</td><td><span class="tag ' + it.e + '">' + EFFORT_LABEL[it.e] + '</span></td><td>' + fmtMin(it.m) + '</td><td>' + esc(it.h || 'None') + '</td></tr>';
       });
     });
     document.getElementById('plannerTable').innerHTML = html;
@@ -951,28 +1011,54 @@ var SITES = [
     }).join('');
   }
 
+  /* "2 of 5 done · about 25 min left" */
+  function countText(list){
+    var dn = list.filter(function(it){ return done[it.id]; });
+    var left = fmtTotal(sumMin(list.filter(function(it){ return !done[it.id]; })));
+    return dn.length + ' of ' + list.length + ' done' + (left ? ' · ' + left + ' left' : '');
+  }
+
+  /* The Plan menu shows "Custom" only while the plan matches no preset. The option is added and
+     removed rather than hidden, because some browsers (Safari on iPhone) ignore hidden options. */
+  function syncPlanSel(preset){
+    var sel = document.getElementById('planSel');
+    var opt = sel.querySelector('option[value="custom"]');
+    if (PLAN_NAMES[preset]) {
+      if (opt) opt.remove();
+      sel.value = String(preset);
+    } else {
+      if (!opt) {
+        opt = document.createElement('option');
+        opt.value = 'custom'; opt.textContent = 'Custom'; opt.disabled = true;
+        sel.insertBefore(opt, sel.querySelector('option[value="edit"]'));
+      }
+      sel.value = 'custom';
+    }
+  }
+
   function update(){
     var chosen = ITEMS.filter(function(it){ return plan[it.id]; });
     var d = chosen.filter(function(it){ return done[it.id]; }).length;
     var pct = chosen.length ? Math.round(d / chosen.length * 100) : 0;
     document.getElementById('bar').style.width = pct + '%';
     document.getElementById('progressText').textContent = d + ' of ' + chosen.length + ' in your plan done';
-    document.getElementById('planCount').textContent = chosen.length + ' of ' + ITEMS.length + ' items chosen';
+    document.getElementById('planCount').textContent = chosen.length + ' of ' + ITEMS.length + ' items chosen' + (chosen.length ? ' · ' + fmtTotal(sumMin(chosen)) : '');
     planView.querySelectorAll('[data-count]').forEach(function(el){
       var k = el.getAttribute('data-count'), sid = k === 'pAll' ? null : k.slice(2);
       var list = chosen.filter(function(it){ return !sid || it.s === sid; });
       var dn = list.filter(function(it){ return done[it.id]; }).length;
-      el.textContent = dn + ' of ' + list.length + ' done';
+      el.textContent = countText(list);
       el.classList.toggle('complete', list.length > 0 && dn === list.length);
     });
     var preset = getPreset();
-    document.getElementById('planSel').value = PLAN_NAMES[preset] ? String(preset) : 'custom';
+    syncPlanSel(preset);
     document.getElementById('quickState').textContent = preset === null ? 'Custom plan' : (preset === 0 ? 'Nothing chosen' : PLAN_NAMES[preset]);
     topicsView.querySelectorAll('details.section').forEach(function(sec){
       var list = ITEMS.filter(function(it){ return it.s === sec.id && plan[it.id]; });
       var c = sec.querySelector('summary .count');
       var dn = list.filter(function(it){ return done[it.id]; }).length;
-      c.textContent = list.length ? dn + ' / ' + list.length + ' in plan' : 'none in plan';
+      var left = fmtTotal(sumMin(list.filter(function(it){ return !done[it.id]; })));
+      c.textContent = list.length ? dn + ' / ' + list.length + ' in plan' + (left ? ' · ' + left + ' left' : '') : 'none in plan';
       c.classList.toggle('complete', list.length > 0 && dn === list.length);
     });
   }
@@ -987,8 +1073,10 @@ var SITES = [
     document.getElementById('viewTopics').setAttribute('aria-pressed', v === 'topics');
   }
 
+  /* The item picker is hidden until "Customise items…" is chosen; "Show my plan" hides it again. */
   function openPlanner(){
     var p = document.getElementById('plannerSec');
+    p.hidden = false;
     p.open = true;
     setTimeout(function(){ scrollToEl(p); }, 0);
   }
@@ -999,6 +1087,16 @@ var SITES = [
     if (!body || !tog) return;
     body.hidden = !open;
     tog.setAttribute('aria-expanded', open);
+  }
+  /* Show one item with its details open: in My plan if it's in the plan, otherwise in All topics. */
+  function goToItem(id){
+    var v = plan[id] ? 'plan' : 'topics';
+    setView(v);
+    var li = (v === 'plan' ? planView : topicsView).querySelector('li.item[data-id="' + id + '"]');
+    if (!li) return;
+    for (var d = li.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    setMore(li, true);
+    setTimeout(function(){ scrollToEl(li); }, 0);
   }
   var detailsBtn = document.getElementById('detailsAll');
   function updateDetailsBtn(){
@@ -1020,10 +1118,8 @@ var SITES = [
       var id = t.getAttribute('data-id');
       if (t.checked) done[id] = true; else delete done[id];
       store(DONE_KEY, done);
-      document.querySelectorAll('li.item[data-id="' + id + '"]').forEach(function(li){
-        li.classList.toggle('isdone', t.checked);
-        var cb = li.querySelector('input.done'); if (cb) cb.checked = t.checked;
-      });
+      document.querySelectorAll('input.done[data-id="' + id + '"]').forEach(function(cb){ cb.checked = t.checked; });
+      document.querySelectorAll('li.item[data-id="' + id + '"], li[data-q="' + id + '"]').forEach(function(li){ li.classList.toggle('isdone', t.checked); });
       update();
     } else if (t.hasAttribute && t.hasAttribute('data-plan')) {
       var pid = t.getAttribute('data-plan');
@@ -1034,6 +1130,8 @@ var SITES = [
   });
 
   document.addEventListener('click', function(e){
+    var go = e.target.closest('[data-goto]');
+    if (go) { e.preventDefault(); goToItem(go.getAttribute('data-goto')); return; }
     var mt = e.target.closest('.moretog');
     if (mt) {
       var mli = mt.closest('li.item');
@@ -1071,16 +1169,14 @@ var SITES = [
     setTimeout(function(){ scrollToEl(el); }, 0);
   }
 
-  /* Plan menu in the toolbar: a level applies straight away; "Customise items…" opens the item picker. */
+  /* Plan menu in the toolbar: a preset (quick wins or a level) applies straight away; "Customise items…" opens the item picker. */
   var planSel = document.getElementById('planSel');
   planSel.onchange = function(){
     var v = planSel.value;
     if (v === 'edit') { update(); openPlanner(); return; }
-    var n = +v;
-    if (!PLAN_NAMES[n]) { update(); return; }
-    if (getPreset() === null && !confirm('Replace your custom plan with ' + PLAN_NAMES[n] + '? Your ticks are kept.')) { update(); return; }
-    plan = {};
-    ITEMS.forEach(function(it){ if (it.lvl <= n) plan[it.id] = true; });
+    if (!PLAN_NAMES[v]) { update(); return; }
+    if (getPreset() === null && !confirm('Replace your custom plan with ' + PLAN_NAMES[v] + '? Your ticks are kept.')) { update(); return; }
+    plan = presetPlan(v);
     store(PLAN_KEY, plan);
     renderAll();
     setView('plan');
@@ -1107,7 +1203,9 @@ var SITES = [
   detailsBtn.onclick = function(){ setAllDetails(!ui.details); };
   document.getElementById('donePlannerTop').onclick = function(){ document.getElementById('donePlanner').onclick(); };
   document.getElementById('donePlanner').onclick = function(){
-    document.getElementById('plannerSec').open = false;
+    var p = document.getElementById('plannerSec');
+    p.open = false;
+    p.hidden = true;
     setView('plan');
     scrollToEl(viewsEl);
   };
@@ -1115,12 +1213,12 @@ var SITES = [
   document.getElementById('viewTopics').onclick = function(){ setView('topics'); };
   var orderSel = document.getElementById('order');
   orderSel.value = ui.order;
+  if (orderSel.value !== ui.order) { ui.order = 'rec'; orderSel.value = 'rec'; }
   orderSel.onchange = function(){ ui.order = orderSel.value; store(UI_KEY, ui); renderPlan(); renderTopics(); update(); };
 
   document.getElementById('resetBtn').onclick = function(){
-    if (!confirm('Clear your ticks and go back to the Level 1 plan on this device?')) return;
-    done = {}; plan = {};
-    ITEMS.forEach(function(it){ if (it.lvl === 1) plan[it.id] = true; });
+    if (!confirm('Clear your ticks and go back to the Quick wins plan on this device?')) return;
+    done = {}; plan = presetPlan('q');
     store(DONE_KEY, done); store(PLAN_KEY, plan);
     renderAll();
   };
@@ -1277,23 +1375,23 @@ var SITES = [
         var preset = getPreset();
         newPage();
         text('Personal Data Security Checklist', {font:B, size:20, color:accent, gap:4});
-        text((opts.scope === 'plan' ? 'My plan: ' + (PLAN_NAMES[preset] || 'custom') : 'All items') + '  \u2022  Version ' + VERSION + '  \u2022  Information current as of December 2026  \u2022  Created ' + new Date().toLocaleDateString('en-AU'), {size:9, color:grey, gap:6});
-        text('General information for people in Australia. It is not financial, legal or professional advice. Check official websites before acting. Tick the boxes in Adobe Reader, Edge, Chrome or Preview, then save.', {size:8.5, color:grey, gap:10});
+        text((opts.scope === 'plan' ? 'My plan: ' + (PLAN_NAMES[preset] || 'custom') : 'All items') + '  \u2022  Version ' + VERSION + '  \u2022  Information current as of Dec 2026  \u2022  Created ' + new Date().toLocaleDateString('en-AU'), {size:9, color:grey, gap:6});
+        text('General information for people in Australia. It is not financial, legal or professional advice. Check official websites before acting. Tick the boxes in Adobe Reader, Edge, Chrome or Preview, then save. Times are rough one-off setup estimates.', {size:8.5, color:grey, gap:10});
 
         var chosen = ITEMS.filter(function(it){ return opts.scope === 'all' || plan[it.id]; });
         SECTIONS.forEach(function(s){
           var list = planSorted(chosen.filter(function(it){ return it.s === s.id; }));
           if (!list.length) return;
           room(40); y -= 6;
-          text(s.title, {font:B, size:13.5, color:accent, gap:6});
+          text(secTitle(s), {font:B, size:13.5, color:accent, gap:6});
           list.forEach(function(it){
-            var tl = wrap(it.t, B, 10.5, W - 2 * M - 20);
+            var tl = wrap(it.num + '  ' + it.t, B, 10.5, W - 2 * M - 20);
             room(tl.length * 14 + 14);
             var cb = form.createCheckBox('done.' + it.id);
             cb.addToPage(page, {x:M, y:y - 11, width:11, height:11, borderWidth:1, borderColor:rgb(0.3, 0.3, 0.3), backgroundColor:rgb(1, 1, 1)});
             if (done[it.id]) cb.check();
-            text(it.t, {font:B, size:10.5, indent:20, gap:1});
-            text('Level ' + it.lvl + '  \u2022  ' + EFFORT_LABEL[it.e] + '  \u2022  Hassle: ' + (it.h || 'None'), {size:8.5, color:grey, indent:20, gap:3});
+            text(it.num + '  ' + it.t, {font:B, size:10.5, indent:20, gap:1});
+            text('Level ' + it.lvl + '  \u2022  ' + EFFORT_LABEL[it.e] + '  \u2022  Time: ' + fmtMin(it.m) + '  \u2022  Hassle: ' + (it.h || 'None'), {size:8.5, color:grey, indent:20, gap:3});
             if (opts.why) {
               if (it.why) text('Why: ' + htmlToBlocks('<p>' + it.why + '</p>').map(function(b){ return b.s; }).join(' '), {size:8.5, indent:20, color:ink, gap:2});
               if (it.warn) text('Warning: ' + htmlToBlocks('<p>' + it.warn + '</p>').map(function(b){ return b.s; }).join(' '), {size:8.5, indent:20, font:B, color:rgb(0.6, 0.15, 0.15), gap:2});
